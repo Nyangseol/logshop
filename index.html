@@ -1,0 +1,383 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>숲속 원목 상점</title>
+<style>
+:root{--cream:#f8f6ec;--paper:#fffdf6;--sage:#dfe8d5;--green:#647b54;--deep:#40543a;--brown:#80684d;--line:#e5e4d7}
+*{box-sizing:border-box}body{margin:0;background:var(--cream);color:#46513f;font-family:system-ui,-apple-system,"Noto Sans KR",sans-serif}
+.page{max-width:940px;margin:auto;padding:24px 18px 60px}
+.hero{position:relative;overflow:hidden;border-radius:28px;background:linear-gradient(135deg,#e5ecd9,#f3efdf);padding:42px 28px 36px;text-align:center;border:1px solid #dce4d2}
+.hero:before,.hero:after{content:"";position:absolute;border-radius:50%;background:#ffffff55}
+.hero:before{width:180px;height:180px;left:-60px;top:-80px}.hero:after{width:230px;height:230px;right:-100px;bottom:-130px}
+.eyebrow{letter-spacing:.18em;font-size:11px;color:#7d8c6c;font-weight:700}
+h1{font-family:Georgia,serif;font-weight:600;font-size:clamp(34px,7vw,54px);letter-spacing:-.04em;color:var(--deep);margin:12px 0 8px}
+.subtitle{margin:0;color:#77836d;font-size:14px}
+.illustration{height:155px;max-width:470px;margin:20px auto 0;display:block}
+.leaf{font-size:20px;color:#7e966a}
+.section-title{font-family:Georgia,serif;font-size:25px;color:var(--deep);margin:34px 0 15px}
+.product{display:grid;grid-template-columns:1fr 1fr;gap:24px;background:var(--paper);border:1px solid var(--line);border-radius:24px;padding:22px;box-shadow:0 10px 30px #5964480b}
+.product-art{min-height:245px;border-radius:18px;background:linear-gradient(145deg,#e8eddf,#f2eadb);display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden}
+.product-art:before{content:"";position:absolute;width:190px;height:190px;border-radius:50%;background:#ffffff55}
+.logs{position:relative;display:flex;gap:9px;align-items:center;transform:rotate(-9deg)}
+.log{width:48px;height:145px;border-radius:9px;background:repeating-linear-gradient(90deg,#9a7049 0 7px,#a98057 7px 13px,#8b6544 13px 17px);box-shadow:inset 4px 0 #ffffff25,4px 8px 12px #55432a25}
+.log:nth-child(2){height:170px;background:repeating-linear-gradient(90deg,#806047 0 7px,#96704e 7px 13px,#74553c 13px 17px)}
+.log:nth-child(3){height:130px;background:repeating-linear-gradient(90deg,#a27b54 0 7px,#b18b62 7px 13px,#8f6a48 13px 17px)}
+.product-info{padding:8px 4px;display:flex;flex-direction:column;justify-content:center}
+.tag{font-size:11px;letter-spacing:.12em;color:#8b987b;font-weight:700}
+h2{font-size:26px;margin:9px 0 5px;color:#46583d}
+.desc{font-size:13px;color:#89907f;margin:0 0 18px}
+.price{font-size:29px;font-weight:750;color:var(--green);letter-spacing:-.04em}
+.price small{font-size:13px;color:#89907f;font-weight:500;letter-spacing:0}
+.rule{height:1px;background:var(--line);margin:20px 0}
+.field-label{font-weight:700;font-size:13px;margin:0 0 9px;display:block}
+.qty{display:flex;align-items:center;gap:18px}
+.qty button{width:38px;height:38px;border:1px solid #d9dfd0;background:#f5f7ef;color:var(--green);border-radius:12px;font-size:22px;cursor:pointer}
+.qty button:disabled{opacity:.35;cursor:not-allowed}
+#qty{font-weight:750;font-size:19px;min-width:66px;text-align:center}
+input[type=text],textarea{width:100%;border:1px solid #dfe2d5;background:#fffef9;border-radius:12px;padding:13px 14px;font:inherit;font-size:14px;outline:none;color:#46513f}
+textarea{min-height:92px;resize:vertical;line-height:1.6}
+input:focus,textarea:focus{border-color:#9bad88;box-shadow:0 0 0 3px #dfe8d566}
+.notice{background:#f1f3e9;border:1px solid #e2e7d8;padding:14px;border-radius:14px;font-size:13px;line-height:1.6}
+.notice strong{color:#536b47}
+.check-row{display:flex;align-items:center;gap:8px;margin-top:12px;font-size:13px;color:#46583d;cursor:pointer}
+.check-row input{width:16px;height:16px;accent-color:var(--green);cursor:pointer}
+.total{display:flex;justify-content:space-between;align-items:center;font-size:14px;font-weight:700}
+.total b{font-size:24px;color:var(--green)}
+.submit{margin-top:17px;width:100%;border:0;border-radius:14px;background:var(--green);color:white;padding:15px;font:inherit;font-weight:700;cursor:pointer;transition:.2s}
+.submit:hover{background:var(--deep)}.submit:disabled{opacity:.4;cursor:not-allowed}
+.submit.secondary{margin-top:12px;background:#798d69}
+.submit.secondary:hover{background:#5c704d}
+.hint{font-size:11px;color:#939888;margin:10px 0 0;text-align:center}
+.feedback-card{background:var(--paper);border:1px solid var(--line);border-radius:24px;padding:22px;box-shadow:0 10px 30px #5964480b}
+.feedback-msg{margin-top:12px;font-size:13px;color:#536b47;font-weight:600;min-height:18px}
+footer{text-align:center;color:#9a9e8e;font-size:11px;margin-top:32px;letter-spacing:.04em}
+.modal{display:none;position:fixed;inset:0;background:#26332377;align-items:center;justify-content:center;padding:20px}
+.modal.show{display:flex}.dialog{background:#fffdf6;border-radius:22px;padding:25px;max-width:390px;width:100%;box-shadow:0 20px 70px #0002}
+.dialog h3{margin:0 0 8px;color:var(--deep);font-size:22px}.dialog p{font-size:14px;line-height:1.7;color:#697260}
+.dialog button{border:0;border-radius:12px;background:var(--green);color:white;padding:12px 20px;font-weight:700;cursor:pointer;width:100%}
+@media(max-width:650px){.page{padding:14px 12px 40px}.hero{padding:32px 18px 25px}.product{grid-template-columns:1fr;padding:14px;gap:16px}.product-art{min-height:190px}.product-info{padding:4px 3px 8px}.section-title{margin-top:27px}.feedback-card{padding:16px}}
+
+.owner-status{position:relative;z-index:1;display:flex;align-items:center;gap:11px;width:max-content;max-width:100%;margin:22px auto 0;padding:9px 16px 9px 12px;background:#fffdf0b8;border:1px solid #dce4d2;border-radius:18px;text-align:left}
+.owner-avatar{width:46px;height:46px;object-fit:cover;image-rendering:pixelated;border-radius:13px;border:2px solid #fff;box-shadow:0 2px 7px #52634420}
+.owner-meta{display:flex;flex-direction:column;gap:4px;min-width:75px}
+.owner-meta strong{font-size:13px;color:#46583d}
+.presence-text{font-size:11px;display:flex;align-items:center;gap:5px;color:#8b8e82}
+.presence-text i{width:7px;height:7px;border-radius:50%;background:#a2a69a;display:inline-block}
+.presence-text.online{color:#547b48}.presence-text.online i{background:#6eaa5c;box-shadow:0 0 0 3px #6eaa5c22}
+
+.order-result{display:none;margin-top:16px;padding:16px;border:1px solid #e2e7d8;background:#f7f8f1;border-radius:16px}
+.order-result.show{display:block}
+.result-head{display:flex;align-items:center;gap:10px;margin-bottom:12px}
+.result-icon{width:38px;height:38px;display:grid;place-items:center;border-radius:13px;background:#e5eddc;font-size:19px}
+.result-head strong{display:block;color:#46583d;font-size:14px}
+.result-head small{display:block;color:#8b9381;font-size:11px;margin-top:3px}
+.status-list{display:grid;gap:9px;margin:14px 0}
+.status-item{display:flex;align-items:flex-start;gap:10px;font-size:12px;color:#899080}
+.status-mark{width:20px;height:20px;flex:0 0 20px;border-radius:50%;display:grid;place-items:center;background:#e5e8df;color:#8a9380;font-size:11px}
+.status-item.active{color:#536b47;font-weight:700}
+.status-item.active .status-mark{background:#6f895e;color:#fff}
+.status-note{font-size:11px;color:#8b9381;line-height:1.6;margin:10px 0 0}
+.order-number{font-size:11px;color:#8b9381;background:#fffdf6;border-radius:9px;padding:8px 10px;margin-top:10px}
+</style>
+</head>
+<body>
+<main class="page">
+  <header class="hero">
+    <div class="eyebrow">WOODLAND MARKET</div>
+    <h1>숲속 원목 상점</h1>
+    <p class="subtitle">초록빛 숲에서 준비한 원목을 만나보세요.</p>
+    <svg class="illustration" viewBox="0 0 480 155" role="img" aria-label="숲과 나무, 작은 버섯 일러스트">
+      <path d="M0 132 Q90 85 180 125 T360 116 T480 120 V155 H0Z" fill="#c7d5b7"/>
+      <path d="M35 128V65h12v63M28 78l13-30 13 30M23 94l18-34 18 34" fill="#718b61"/>
+      <path d="M96 127V48h13v79M87 68l15-35 16 35M80 91l22-42 22 42" fill="#8da47a"/>
+      <path d="M365 127V60h12v67M355 79l16-35 16 35M350 98l21-39 21 39" fill="#718b61"/>
+      <path d="M420 129V43h14v86M410 66l17-37 18 37M404 91l23-43 23 43" fill="#91a77c"/>
+      <path d="M205 130v-35h8v35" fill="#9b7957"/><path d="M190 98q19-29 38 0z" fill="#c77d68"/><path d="M196 98q13-16 26 0" fill="#f2d9bd"/>
+      <circle cx="201" cy="87" r="2" fill="#fff4df"/><circle cx="215" cy="84" r="2" fill="#fff4df"/>
+      <path d="M270 131v-27h7v27" fill="#9b7957"/><path d="M258 108q15-22 30 0z" fill="#d5a46e"/>
+      <path d="M145 132q8-18 16 0M150 132q8-24 16 0" stroke="#7c966a" stroke-width="3" fill="none" stroke-linecap="round"/>
+      <path d="M315 131q8-18 16 0M320 131q8-24 16 0" stroke="#7c966a" stroke-width="3" fill="none" stroke-linecap="round"/>
+    </svg>
+    <div class="leaf">✦ ❧ ✦</div>
+    <div class="owner-status" aria-label="판매자 냥설 접속 상태">
+      <img class="owner-avatar" src="./avatar.png" alt="냥설 프로필 이미지">
+      <div class="owner-meta">
+        <strong>냥설</strong>
+        <span id="presenceText" class="presence-text offline"><i id="presenceDot"></i>확인 중...</span>
+      </div>
+    </div>
+
+  </header>
+
+  <h2 class="section-title">판매 상품</h2>
+  <section class="product" aria-label="숯용 원목 주문">
+    <div class="product-art" aria-label="원목 일러스트">
+      <img src="./oak_log.png" alt="숯용 원목 이미지" style="width: 180px; height: 180px; object-fit: contain;">
+    </div>
+    <div class="product-info">
+      <div class="tag">WOOD · No. 001</div>
+      <h2>숯용 원목</h2>
+      <p class="desc">숯 제작에 사용하는 원목입니다.</p>
+      <div class="price"><span style="text-decoration:line-through;color:#a2a493;font-size:17px;font-weight:500">35,000G</span> <small>/ 정상가</small></div>
+      <div class="notice" style="margin-top:12px"><strong id="eventHeading">✦ 오픈 이벤트 · 2026년 12월 27일까지</strong> <br><span id="eventDescription">모든 주문 30,000G · 12월 28일부터 첫 주문 35,000G, 2번째 주문부터 32,000G</span></div>
+      <div class="rule"></div>
+      <label class="field-label">주문 수량</label>
+      <div class="qty">
+        <button id="minus" type="button" aria-label="수량 줄이기">−</button>
+        <span id="qty">1상자</span>
+        <button id="plus" type="button" aria-label="수량 늘리기">+</button>
+      </div>
+      <p class="hint" style="text-align:left;margin-top:8px">최소 1상자 · 최대 7상자</p>
+      <div class="rule"></div>
+      <label class="field-label" for="nickname">마인크래프트 닉네임</label>
+      <input id="nickname" type="text" maxlength="32" placeholder="닉네임을 입력해주세요">
+      <label class="check-row" for="forceRepeat">
+        <input id="forceRepeat" type="checkbox">
+        <span>2번째 이상 주문(32,000G)으로 직접 적용</span>
+      </label>
+      <div class="rule"></div>
+      <div class="notice"><strong>☘ 직접 수령 전용 상품</strong><br>본 상품은 직접 수령만 가능합니다. 주문 후 게임 내에서 판매자와 수령 일정을 조율해주세요.</div>
+      <div class="rule"></div>
+      <div class="total"><span>총 주문 금액</span><b id="total">30,000G</b></div>
+      <button class="submit" id="order" type="button" disabled>주문 내용 확인하기</button>
+      <p class="hint">주문 전 닉네임을 정확하게 확인해주세요.</p>
+    </div>
+  </section>
+
+  <h2 class="section-title">추가 희망 상품 · 건의사항</h2>
+  <section class="feedback-card" aria-label="추가 희망 상품 및 건의사항">
+    <div class="notice" style="margin-bottom:16px"><strong>✦ 상점에 바라는 점을 남겨주세요</strong><br>원하는 목재/아이템 추가 요청, 가격·수령 관련 건의사항을 편하게 적어주시면 시트에 함께 기록됩니다.</div>
+    <label class="field-label" for="feedbackNick">닉네임 (선택)</label>
+    <input id="feedbackNick" type="text" maxlength="32" placeholder="닉네임을 남기면 답변에 참고할 수 있어요">
+    <div class="rule"></div>
+    <label class="field-label" for="requestedItem">추가되었으면 하는 상품</label>
+    <input id="requestedItem" type="text" maxlength="60" placeholder="예: 참나무 원목, 자작나무 원목, 숯 묶음 등">
+    <div class="rule"></div>
+    <label class="field-label" for="suggestionText">건의사항 · 기타 의견</label>
+    <textarea id="suggestionText" maxlength="300" placeholder="상점에 바라는 점이나 건의사항을 입력해주세요."></textarea>
+    <button class="submit secondary" id="sendFeedback" type="button">건의사항 보내기</button>
+    <div class="feedback-msg" id="feedbackMsg" aria-live="polite"></div>
+  </section>
+  <footer>✧ 작은 숲의 원목 상점 ✧</footer>
+</main>
+
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="dialogTitle">
+  <div class="dialog">
+    <h3 id="dialogTitle">주문 접수 알림</h3>
+    <p id="summary"></p>
+    <div class="order-result show" id="orderResult">
+      <div class="result-head">
+        <div class="result-icon">🌿</div>
+        <div><strong>숲속 원목 상점 · 주문 접수</strong><small>방금 전 · 주문 상태 안내</small></div>
+      </div>
+      <div class="status-list">
+        <div class="status-item active"><span class="status-mark">✓</span><span>주문 접수<br><small>주문이 정상적으로 접수되었습니다.</small></span></div>
+        <div class="status-item"><span class="status-mark">2</span><span>주문 확인<br><small>판매자가 주문을 확인할 예정입니다.</small></span></div>
+        <div class="status-item"><span class="status-mark">3</span><span>상품 준비 중<br><small>수령할 원목을 준비합니다.</small></span></div>
+        <div class="status-item"><span class="status-mark">4</span><span>수령 대기<br><small>게임 내에서 직접 수령해주세요.</small></span></div>
+        <div class="status-item"><span class="status-mark">5</span><span>수령 완료</span></div>
+      </div>
+      <div class="order-number" id="orderNumber"></div>
+      <p class="status-note">주문이 접수 되었습니다. 판매자가 확인 후 게임 내에서 연락드릴 예정입니다.</p>
+    </div>
+    <button id="close" type="button">확인</button>
+  </div>
+</div>
+<script>
+const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbwCwuvA1HOmJx0-091hdpSYZVqDgrfzSzUeChZU2sycdmqF1NXgdsn0yunnTIaQVrE/exec';
+
+let quantity = 1;
+const regularPrice = 35000;
+const eventPrice = 30000;
+const firstOrderPrice = 35000;
+const repeatPrice = 32000;
+const eventEnd = new Date('2026-12-27T23:59:59+09:00');
+const qty = document.getElementById('qty');
+const total = document.getElementById('total');
+const minus = document.getElementById('minus');
+const plus = document.getElementById('plus');
+const nickname = document.getElementById('nickname');
+const forceRepeat = document.getElementById('forceRepeat');
+const order = document.getElementById('order');
+
+function getOrderKey(nick) {
+  return 'nyangseol_order_count_' + nick.trim().toLowerCase();
+}
+
+function getOrderCount(nick) {
+  const clean = nick.trim().toLowerCase();
+  if (!clean) return 0;
+  return Number(localStorage.getItem(getOrderKey(clean)) || 0);
+}
+
+function incrementOrderCount(nick) {
+  const clean = nick.trim().toLowerCase();
+  if (!clean) return;
+  const key = getOrderKey(clean);
+  localStorage.setItem(key, String(getOrderCount(clean) + 1));
+}
+
+function getPricingInfo(nick = nickname.value) {
+  const isEventActive = new Date() <= eventEnd;
+  if (isEventActive) {
+    return {
+      unitPrice: eventPrice,
+      label: '오픈 이벤트 가격',
+      isEventActive: true
+    };
+  }
+  const isRepeat = Boolean(forceRepeat.checked) || getOrderCount(nick) >= 1;
+  return {
+    unitPrice: isRepeat ? repeatPrice : firstOrderPrice,
+    label: isRepeat ? '2번째 이상 주문 가격' : '첫 주문 가격',
+    isEventActive: false
+  };
+}
+
+function render() {
+  const pricing = getPricingInfo();
+  document.getElementById('eventHeading').textContent = pricing.isEventActive
+    ? '✦ 오픈 이벤트 · 2026년 12월 27일까지'
+    : '✦ 12월 28일 이후 가격 정책';
+  document.getElementById('eventDescription').textContent = pricing.isEventActive
+    ? '모든 주문 30,000G · 12월 28일부터 첫 주문 35,000G, 2번째 주문부터 32,000G'
+    : '첫 주문 35,000G · 2번째 주문부터 32,000G';
+  qty.textContent = quantity + '상자';
+  total.textContent = (quantity * pricing.unitPrice).toLocaleString('ko-KR') + 'G';
+  minus.disabled = quantity === 1;
+  plus.disabled = quantity === 7;
+  order.disabled = !nickname.value.trim();
+}
+
+async function postToScript(payload) {
+  await fetch(SCRIPT_URL, {
+    method: 'POST',
+    mode: 'no-cors',
+    headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+    body: JSON.stringify(payload)
+  });
+}
+
+minus.addEventListener('click', () => { if (quantity > 1) { quantity--; render(); } });
+plus.addEventListener('click', () => { if (quantity < 7) { quantity++; render(); } });
+nickname.addEventListener('input', render);
+forceRepeat.addEventListener('change', render);
+
+order.addEventListener('click', async () => {
+  const nick = nickname.value.trim();
+  if (!nick) return;
+
+  const pricing = getPricingInfo(nick);
+  const unitPrice = pricing.unitPrice;
+  const totalPrice = quantity * unitPrice;
+  const orderCode = 'WOOD-' + Date.now().toString().slice(-8);
+
+  order.disabled = true;
+  order.textContent = '주문 전송 중...';
+
+  try {
+    await postToScript({
+      type: 'order',
+      orderCode,
+      nickname: nick,
+      quantity,
+      unitPrice,
+      totalPrice,
+      priceTier: pricing.label
+    });
+
+    incrementOrderCount(nick);
+
+    const safeNick = nick.replace(/[&<>"']/g, c => ({
+      '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+    }[c]));
+
+    document.getElementById('summary').innerHTML =
+      '상품: 숯용 원목<br>가격 적용: ' + pricing.label +
+      '<br>수량: ' + quantity + '상자' +
+      '<br>상자당 가격: ' + unitPrice.toLocaleString('ko-KR') + 'G' +
+      '<br>마인크래프트 닉네임: ' + safeNick +
+      '<br>수령 방법: 직접 수령' +
+      '<br><strong>결제 금액: ' + totalPrice.toLocaleString('ko-KR') + 'G</strong>';
+
+    document.getElementById('orderNumber').textContent = '주문 번호 · ' + orderCode;
+    document.getElementById('modal').classList.add('show');
+    render();
+  } catch (err) {
+    alert('주문 전송 중 오류가 발생했습니다. 잠시 후 다시 시도해주세요.');
+    console.error(err);
+  } finally {
+    order.textContent = '주문 내용 확인하기';
+    order.disabled = !nickname.value.trim();
+  }
+});
+
+const sendFeedback = document.getElementById('sendFeedback');
+const feedbackMsg = document.getElementById('feedbackMsg');
+
+sendFeedback.addEventListener('click', async () => {
+  const nick = document.getElementById('feedbackNick').value.trim() || '익명';
+  const requestedItem = document.getElementById('requestedItem').value.trim();
+  const suggestion = document.getElementById('suggestionText').value.trim();
+
+  if (!requestedItem && !suggestion) {
+    feedbackMsg.textContent = '추가 희망 상품이나 건의사항 중 하나 이상 입력해주세요.';
+    return;
+  }
+
+  sendFeedback.disabled = true;
+  sendFeedback.textContent = '보내는 중...';
+  feedbackMsg.textContent = '';
+
+  try {
+    await postToScript({
+      type: 'feedback',
+      nickname: nick,
+      requestedItem,
+      suggestion
+    });
+    document.getElementById('requestedItem').value = '';
+    document.getElementById('suggestionText').value = '';
+    feedbackMsg.textContent = '건의사항이 접수 되었습니다. 소중한 의견 감사해요!';
+  } catch (err) {
+    feedbackMsg.textContent = '전송 중 오류가 발생했습니다. 잠시 후 다시 시도해주세요.';
+    console.error(err);
+  } finally {
+    sendFeedback.disabled = false;
+    sendFeedback.textContent = '건의사항 보내기';
+  }
+});
+
+document.getElementById('close').addEventListener('click', () =>
+  document.getElementById('modal').classList.remove('show')
+);
+document.getElementById('modal').addEventListener('click', e => {
+  if (e.target.id === 'modal') e.currentTarget.classList.remove('show');
+});
+
+render();
+
+const presenceText = document.getElementById('presenceText');
+function applyPresence(statusText) {
+  const isOnline = String(statusText).trim() === '접속중';
+  presenceText.className = 'presence-text ' + (isOnline ? 'online' : 'offline');
+  presenceText.lastChild.textContent = isOnline ? '접속중' : '접속종료';
+}
+
+async function loadPresence() {
+  try {
+    const res = await fetch(SCRIPT_URL, { cache: 'no-store' });
+    const data = await res.json();
+    applyPresence(data.status);
+  } catch (err) {
+    applyPresence('접속종료');
+    console.error('접속 상태 불러오기 실패:', err);
+  }
+}
+
+loadPresence();
+</script>
+</body>
+</html>
