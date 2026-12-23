@@ -48,6 +48,8 @@ input:focus,textarea:focus{border-color:#9bad88;box-shadow:0 0 0 3px #dfe8d566}
 .hint{font-size:11px;color:#939888;margin:10px 0 0;text-align:center}
 .feedback-card{background:var(--paper);border:1px solid var(--line);border-radius:24px;padding:22px;box-shadow:0 10px 30px #5964480b}
 .feedback-msg{margin-top:12px;font-size:13px;color:#536b47;font-weight:600;min-height:18px}
+.lookup-row{display:flex;gap:10px;align-items:center}
+.lookup-btn{width:auto;margin-top:0;padding:13px 20px;white-space:nowrap}
 footer{text-align:center;color:#9a9e8e;font-size:11px;margin-top:32px;letter-spacing:.04em}
 .modal{display:none;position:fixed;inset:0;background:#26332377;align-items:center;justify-content:center;padding:20px;z-index:20}
 .modal.show{display:flex}.dialog{background:#fffdf6;border-radius:22px;padding:25px;max-width:410px;width:100%;max-height:92vh;overflow:auto;box-shadow:0 20px 70px #0002}
@@ -55,7 +57,7 @@ footer{text-align:center;color:#9a9e8e;font-size:11px;margin-top:32px;letter-spa
 .dialog-actions{display:flex;gap:8px;margin-top:12px}
 .dialog button{border:0;border-radius:12px;background:var(--green);color:white;padding:12px 14px;font-weight:700;cursor:pointer;flex:1;font-size:13px}
 .dialog button.ghost{background:#e7ece0;color:var(--deep)}
-@media(max-width:650px){.page{padding:14px 12px 40px}.hero{padding:32px 18px 25px}.product{grid-template-columns:1fr;padding:14px;gap:16px}.product-art{min-height:190px}.product-info{padding:4px 3px 8px}.section-title{margin-top:27px}.feedback-card{padding:16px}}
+@media(max-width:650px){.page{padding:14px 12px 40px}.hero{padding:32px 18px 25px}.product{grid-template-columns:1fr;padding:14px;gap:16px}.product-art{min-height:190px}.product-info{padding:4px 3px 8px}.section-title{margin-top:27px}.feedback-card{padding:16px}.lookup-row{flex-direction:column;align-items:stretch}.lookup-btn{width:100%}}
 
 .owner-status{position:relative;z-index:1;display:flex;align-items:center;gap:11px;width:max-content;max-width:100%;margin:22px auto 0;padding:9px 16px 9px 12px;background:#fffdf0b8;border:1px solid #dce4d2;border-radius:18px;text-align:left}
 .owner-avatar{width:46px;height:46px;object-fit:cover;image-rendering:pixelated;border-radius:13px;border:2px solid #fff;box-shadow:0 2px 7px #52634420}
@@ -143,6 +145,17 @@ footer{text-align:center;color:#9a9e8e;font-size:11px;margin-top:32px;letter-spa
     </div>
   </section>
 
+  <h2 class="section-title">주문 현황 조회</h2>
+  <section class="feedback-card" aria-label="주문 현황 조회">
+    <div class="notice" style="margin-bottom:16px"><strong>✦ 주문 번호로 진행 상태 확인</strong><br>주문 접수 후 발급된 번호(예: WOOD-12345678)를 입력하면 현재 단계를 바로 확인할 수 있어요.</div>
+    <label class="field-label" for="lookupOrderId">주문 번호</label>
+    <div class="lookup-row">
+      <input id="lookupOrderId" type="text" maxlength="24" placeholder="예: WOOD-12345678">
+      <button class="submit lookup-btn" id="lookupBtn" type="button">조회하기</button>
+    </div>
+    <div class="feedback-msg" id="lookupMsg" aria-live="polite"></div>
+  </section>
+
   <h2 class="section-title">추가 희망 상품 · 건의사항</h2>
   <section class="feedback-card" aria-label="추가 희망 상품 및 건의사항">
     <div class="notice" style="margin-bottom:16px"><strong>✦ 상점에 바라는 점을 남겨주세요</strong><br>원하는 목재/아이템 추가 요청, 가격·수령 관련 건의사항을 편하게 적어주시면 시트에 함께 기록됩니다.</div>
@@ -216,6 +229,12 @@ const STEP_MESSAGES = {
   4: '준비 완료! 게임 내에서 닉네임을 확인하고 수령해 주세요.',
   5: '수령이 완료되었습니다. 이용해 주셔서 감사합니다.'
 };
+
+function escapeHtml(str) {
+  return String(str).replace(/[&<>"']/g, c => ({
+    '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+  }[c]));
+}
 
 function getOrderKey(nick) {
   return 'nyangseol_order_count_' + nick.trim().toLowerCase();
@@ -355,15 +374,11 @@ order.addEventListener('click', async () => {
 
     incrementOrderCount(nick);
 
-    const safeNick = nick.replace(/[&<>"']/g, c => ({
-      '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
-    }[c]));
-
     document.getElementById('summary').innerHTML =
-      '상품: 숯용 원목<br>가격 적용: ' + pricing.label +
+      '상품: 숯용 원목<br>가격 적용: ' + escapeHtml(pricing.label) +
       '<br>수량: ' + quantity + '상자' +
       '<br>상자당 가격: ' + unitPrice.toLocaleString('ko-KR') + 'G' +
-      '<br>마인크래프트 닉네임: ' + safeNick +
+      '<br>마인크래프트 닉네임: ' + escapeHtml(nick) +
       '<br>수령 방법: 직접 수령' +
       '<br><strong>결제 금액: ' + totalPrice.toLocaleString('ko-KR') + 'G</strong>';
 
@@ -379,6 +394,55 @@ order.addEventListener('click', async () => {
     order.textContent = '주문 내용 확인하기';
     order.disabled = !nickname.value.trim();
   }
+});
+
+const lookupOrderId = document.getElementById('lookupOrderId');
+const lookupBtn = document.getElementById('lookupBtn');
+const lookupMsg = document.getElementById('lookupMsg');
+
+async function openOrderLookup(rawCode) {
+  const code = String(rawCode || '').trim().toUpperCase();
+  if (!code) {
+    lookupMsg.textContent = '주문 번호를 입력해주세요.';
+    return;
+  }
+
+  lookupBtn.disabled = true;
+  lookupMsg.textContent = '조회 중...';
+
+  try {
+    const res = await fetch(`${SCRIPT_URL}?orderId=${encodeURIComponent(code)}`, { cache: 'no-store' });
+    const data = await res.json();
+
+    if (!data || !data.ok) {
+      lookupMsg.textContent = '해당 주문 번호를 찾지 못했어요. 입력을 다시 확인해주세요.';
+      return;
+    }
+
+    lookupMsg.textContent = '';
+    activeOrderCode = code;
+
+    const url = new URL(location.href);
+    url.searchParams.set('order', code);
+    history.replaceState(null, '', url.toString());
+
+    const nickText = data.nickname ? `<br>닉네임: ${escapeHtml(data.nickname)}` : '';
+    document.getElementById('summary').innerHTML = `<strong>주문 상태 조회</strong>${nickText}`;
+    document.getElementById('orderNumber').textContent = '주문 번호 · ' + code;
+    renderOrderStep(data.step, data.status, data.updatedAt);
+    document.getElementById('modal').classList.add('show');
+    startStatusPolling(code);
+  } catch (err) {
+    lookupMsg.textContent = '조회 중 오류가 발생했습니다. 잠시 후 다시 시도해주세요.';
+    console.error(err);
+  } finally {
+    lookupBtn.disabled = false;
+  }
+}
+
+lookupBtn.addEventListener('click', () => openOrderLookup(lookupOrderId.value));
+lookupOrderId.addEventListener('keydown', e => {
+  if (e.key === 'Enter') openOrderLookup(lookupOrderId.value);
 });
 
 const sendFeedback = document.getElementById('sendFeedback');
@@ -427,6 +491,11 @@ document.getElementById('copyStatusLink').addEventListener('click', async () => 
 function closeModal() {
   stopStatusPolling();
   document.getElementById('modal').classList.remove('show');
+  const url = new URL(location.href);
+  if (url.searchParams.has('order')) {
+    url.searchParams.delete('order');
+    history.replaceState(null, '', url.toString());
+  }
 }
 document.getElementById('close').addEventListener('click', closeModal);
 document.getElementById('modal').addEventListener('click', e => {
@@ -459,11 +528,9 @@ loadPresence();
 
 const initialOrder = new URLSearchParams(location.search).get('order');
 if (initialOrder) {
-  activeOrderCode = initialOrder.trim();
-  document.getElementById('summary').innerHTML = '<strong>주문 상태 조회</strong>';
-  document.getElementById('orderNumber').textContent = '주문 번호 · ' + activeOrderCode;
-  document.getElementById('modal').classList.add('show');
-  startStatusPolling(activeOrderCode);
+  const cleanCode = initialOrder.trim().toUpperCase();
+  if (lookupOrderId) lookupOrderId.value = cleanCode;
+  openOrderLookup(cleanCode);
 }
 </script>
 </body>
