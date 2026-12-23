@@ -20,10 +20,6 @@ h1{font-family:Georgia,serif;font-weight:600;font-size:clamp(34px,7vw,54px);lett
 .product{display:grid;grid-template-columns:1fr 1fr;gap:24px;background:var(--paper);border:1px solid var(--line);border-radius:24px;padding:22px;box-shadow:0 10px 30px #5964480b}
 .product-art{min-height:245px;border-radius:18px;background:linear-gradient(145deg,#e8eddf,#f2eadb);display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden}
 .product-art:before{content:"";position:absolute;width:190px;height:190px;border-radius:50%;background:#ffffff55}
-.logs{position:relative;display:flex;gap:9px;align-items:center;transform:rotate(-9deg)}
-.log{width:48px;height:145px;border-radius:9px;background:repeating-linear-gradient(90deg,#9a7049 0 7px,#a98057 7px 13px,#8b6544 13px 17px);box-shadow:inset 4px 0 #ffffff25,4px 8px 12px #55432a25}
-.log:nth-child(2){height:170px;background:repeating-linear-gradient(90deg,#806047 0 7px,#96704e 7px 13px,#74553c 13px 17px)}
-.log:nth-child(3){height:130px;background:repeating-linear-gradient(90deg,#a27b54 0 7px,#b18b62 7px 13px,#8f6a48 13px 17px)}
 .product-info{padding:8px 4px;display:flex;flex-direction:column;justify-content:center}
 .tag{font-size:11px;letter-spacing:.12em;color:#8b987b;font-weight:700}
 h2{font-size:26px;margin:9px 0 5px;color:#46583d}
@@ -53,10 +49,12 @@ input:focus,textarea:focus{border-color:#9bad88;box-shadow:0 0 0 3px #dfe8d566}
 .feedback-card{background:var(--paper);border:1px solid var(--line);border-radius:24px;padding:22px;box-shadow:0 10px 30px #5964480b}
 .feedback-msg{margin-top:12px;font-size:13px;color:#536b47;font-weight:600;min-height:18px}
 footer{text-align:center;color:#9a9e8e;font-size:11px;margin-top:32px;letter-spacing:.04em}
-.modal{display:none;position:fixed;inset:0;background:#26332377;align-items:center;justify-content:center;padding:20px}
-.modal.show{display:flex}.dialog{background:#fffdf6;border-radius:22px;padding:25px;max-width:390px;width:100%;box-shadow:0 20px 70px #0002}
+.modal{display:none;position:fixed;inset:0;background:#26332377;align-items:center;justify-content:center;padding:20px;z-index:20}
+.modal.show{display:flex}.dialog{background:#fffdf6;border-radius:22px;padding:25px;max-width:410px;width:100%;max-height:92vh;overflow:auto;box-shadow:0 20px 70px #0002}
 .dialog h3{margin:0 0 8px;color:var(--deep);font-size:22px}.dialog p{font-size:14px;line-height:1.7;color:#697260}
-.dialog button{border:0;border-radius:12px;background:var(--green);color:white;padding:12px 20px;font-weight:700;cursor:pointer;width:100%}
+.dialog-actions{display:flex;gap:8px;margin-top:12px}
+.dialog button{border:0;border-radius:12px;background:var(--green);color:white;padding:12px 14px;font-weight:700;cursor:pointer;flex:1;font-size:13px}
+.dialog button.ghost{background:#e7ece0;color:var(--deep)}
 @media(max-width:650px){.page{padding:14px 12px 40px}.hero{padding:32px 18px 25px}.product{grid-template-columns:1fr;padding:14px;gap:16px}.product-art{min-height:190px}.product-info{padding:4px 3px 8px}.section-title{margin-top:27px}.feedback-card{padding:16px}}
 
 .owner-status{position:relative;z-index:1;display:flex;align-items:center;gap:11px;width:max-content;max-width:100%;margin:22px auto 0;padding:9px 16px 9px 12px;background:#fffdf0b8;border:1px solid #dce4d2;border-radius:18px;text-align:left}
@@ -76,8 +74,8 @@ footer{text-align:center;color:#9a9e8e;font-size:11px;margin-top:32px;letter-spa
 .status-list{display:grid;gap:9px;margin:14px 0}
 .status-item{display:flex;align-items:flex-start;gap:10px;font-size:12px;color:#899080}
 .status-mark{width:20px;height:20px;flex:0 0 20px;border-radius:50%;display:grid;place-items:center;background:#e5e8df;color:#8a9380;font-size:11px}
-.status-item.active{color:#536b47;font-weight:700}
-.status-item.active .status-mark{background:#6f895e;color:#fff}
+.status-item.done .status-mark,.status-item.active .status-mark{background:#6f895e;color:#fff}
+.status-item.done,.status-item.active{color:#536b47;font-weight:700}
 .status-note{font-size:11px;color:#8b9381;line-height:1.6;margin:10px 0 0}
 .order-number{font-size:11px;color:#8b9381;background:#fffdf6;border-radius:9px;padding:8px 10px;margin-top:10px}
 </style>
@@ -108,7 +106,6 @@ footer{text-align:center;color:#9a9e8e;font-size:11px;margin-top:32px;letter-spa
         <span id="presenceText" class="presence-text offline"><i id="presenceDot"></i>확인 중...</span>
       </div>
     </div>
-
   </header>
 
   <h2 class="section-title">판매 상품</h2>
@@ -170,25 +167,35 @@ footer{text-align:center;color:#9a9e8e;font-size:11px;margin-top:32px;letter-spa
     <div class="order-result show" id="orderResult">
       <div class="result-head">
         <div class="result-icon">🌿</div>
-        <div><strong>숲속 원목 상점 · 주문 접수</strong><small>방금 전 · 주문 상태 안내</small></div>
+        <div>
+          <strong>숲속 원목 상점 · 주문 접수</strong>
+          <small id="statusMeta">방금 전 · 주문 상태 안내</small>
+        </div>
       </div>
-      <div class="status-list">
-        <div class="status-item active"><span class="status-mark">✓</span><span>주문 접수<br><small>주문이 정상적으로 접수되었습니다.</small></span></div>
-        <div class="status-item"><span class="status-mark">2</span><span>주문 확인<br><small>판매자가 주문을 확인할 예정입니다.</small></span></div>
-        <div class="status-item"><span class="status-mark">3</span><span>상품 준비 중<br><small>수령할 원목을 준비합니다.</small></span></div>
-        <div class="status-item"><span class="status-mark">4</span><span>수령 대기<br><small>게임 내에서 직접 수령해주세요.</small></span></div>
-        <div class="status-item"><span class="status-mark">5</span><span>수령 완료</span></div>
+      <div class="status-list" id="statusList">
+        <div class="status-item active" data-step="1"><span class="status-mark">1</span><span>주문 접수<br><small>주문이 정상적으로 접수되었습니다.</small></span></div>
+        <div class="status-item" data-step="2"><span class="status-mark">2</span><span>주문 확인<br><small>판매자가 주문을 확인할 예정입니다.</small></span></div>
+        <div class="status-item" data-step="3"><span class="status-mark">3</span><span>상품 준비 중<br><small>수령할 원목을 준비합니다.</small></span></div>
+        <div class="status-item" data-step="4"><span class="status-mark">4</span><span>수령 대기<br><small>게임 내에서 직접 수령해주세요.</small></span></div>
+        <div class="status-item" data-step="5"><span class="status-mark">5</span><span>수령 완료</span></div>
       </div>
       <div class="order-number" id="orderNumber"></div>
-      <p class="status-note">주문이 접수 되었습니다. 판매자가 확인 후 게임 내에서 연락드릴 예정입니다.</p>
+      <p class="status-note" id="statusNote">주문이 접수 되었습니다. 판매자가 확인 후 게임 내에서 연락드릴 예정입니다.</p>
     </div>
-    <button id="close" type="button">확인</button>
+    <div class="dialog-actions">
+      <button class="ghost" id="refreshStatus" type="button">상태 새로고침</button>
+      <button class="ghost" id="copyStatusLink" type="button">링크 복사</button>
+      <button id="close" type="button">확인</button>
+    </div>
   </div>
 </div>
 <script>
-const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbwCwuvA1HOmJx0-091hdpSYZVqDgrfzSzUeChZU2sycdmqF1NXgdsn0yunnTIaQVrE/exec';
+const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbwF4jA3GrXRbO-zUENW6wvRBV2WOPxK8puLiXPSAkgdmuTgoS3-IFsLOiNb29GIrAI/exec';
 
 let quantity = 1;
+let activeOrderCode = '';
+let statusTimer = null;
+
 const regularPrice = 35000;
 const eventPrice = 30000;
 const firstOrderPrice = 35000;
@@ -201,6 +208,14 @@ const plus = document.getElementById('plus');
 const nickname = document.getElementById('nickname');
 const forceRepeat = document.getElementById('forceRepeat');
 const order = document.getElementById('order');
+
+const STEP_MESSAGES = {
+  1: '주문이 접수 되었습니다. 판매자가 확인 후 게임 내에서 연락드릴 예정입니다.',
+  2: '판매자가 주문을 확인했습니다. 곧 원목 준비를 시작합니다.',
+  3: '원목을 준비하고 있습니다. 잠시만 기다려 주세요.',
+  4: '준비 완료! 게임 내에서 닉네임을 확인하고 수령해 주세요.',
+  5: '수령이 완료되었습니다. 이용해 주셔서 감사합니다.'
+};
 
 function getOrderKey(nick) {
   return 'nyangseol_order_count_' + nick.trim().toLowerCase();
@@ -222,11 +237,7 @@ function incrementOrderCount(nick) {
 function getPricingInfo(nick = nickname.value) {
   const isEventActive = new Date() <= eventEnd;
   if (isEventActive) {
-    return {
-      unitPrice: eventPrice,
-      label: '오픈 이벤트 가격',
-      isEventActive: true
-    };
+    return { unitPrice: eventPrice, label: '오픈 이벤트 가격', isEventActive: true };
   }
   const isRepeat = Boolean(forceRepeat.checked) || getOrderCount(nick) >= 1;
   return {
@@ -249,6 +260,60 @@ function render() {
   minus.disabled = quantity === 1;
   plus.disabled = quantity === 7;
   order.disabled = !nickname.value.trim();
+}
+
+function renderOrderStep(step, statusLabel, updatedAt) {
+  const n = Math.min(5, Math.max(1, Number(step) || 1));
+  document.querySelectorAll('#statusList .status-item').forEach(el => {
+    const s = Number(el.dataset.step);
+    const mark = el.querySelector('.status-mark');
+    el.classList.remove('done', 'active');
+    if (s < n) {
+      el.classList.add('done');
+      mark.textContent = '✓';
+    } else if (s === n) {
+      el.classList.add('active');
+      mark.textContent = String(s);
+    } else {
+      mark.textContent = String(s);
+    }
+  });
+  const timeText = updatedAt
+    ? new Date(updatedAt).toLocaleTimeString('ko-KR', { hour: '2-digit', minute: '2-digit' })
+    : '방금 전';
+  document.getElementById('statusMeta').textContent = `${timeText} · ${statusLabel || '주문 상태 안내'}`;
+  document.getElementById('statusNote').textContent = STEP_MESSAGES[n] || STEP_MESSAGES[1];
+}
+
+function getOrderShareUrl(orderCode) {
+  const url = new URL(location.href);
+  url.searchParams.set('order', orderCode);
+  return url.toString();
+}
+
+async function fetchOrderStatus(orderCode) {
+  if (!orderCode) return;
+  try {
+    const res = await fetch(`${SCRIPT_URL}?orderId=${encodeURIComponent(orderCode)}`, { cache: 'no-store' });
+    const data = await res.json();
+    if (data && data.ok) {
+      renderOrderStep(data.step, data.status, data.updatedAt);
+    }
+  } catch (_) {}
+}
+
+function startStatusPolling(orderCode) {
+  stopStatusPolling();
+  activeOrderCode = orderCode;
+  fetchOrderStatus(orderCode);
+  statusTimer = setInterval(() => fetchOrderStatus(activeOrderCode), 30000);
+}
+
+function stopStatusPolling() {
+  if (statusTimer) {
+    clearInterval(statusTimer);
+    statusTimer = null;
+  }
 }
 
 async function postToScript(payload) {
@@ -303,7 +368,9 @@ order.addEventListener('click', async () => {
       '<br><strong>결제 금액: ' + totalPrice.toLocaleString('ko-KR') + 'G</strong>';
 
     document.getElementById('orderNumber').textContent = '주문 번호 · ' + orderCode;
+    renderOrderStep(1, '주문 접수', '');
     document.getElementById('modal').classList.add('show');
+    startStatusPolling(orderCode);
     render();
   } catch (err) {
     alert('주문 전송 중 오류가 발생했습니다. 잠시 후 다시 시도해주세요.');
@@ -332,12 +399,7 @@ sendFeedback.addEventListener('click', async () => {
   feedbackMsg.textContent = '';
 
   try {
-    await postToScript({
-      type: 'feedback',
-      nickname: nick,
-      requestedItem,
-      suggestion
-    });
+    await postToScript({ type: 'feedback', nickname: nick, requestedItem, suggestion });
     document.getElementById('requestedItem').value = '';
     document.getElementById('suggestionText').value = '';
     feedbackMsg.textContent = '건의사항이 접수 되었습니다. 소중한 의견 감사해요!';
@@ -350,11 +412,25 @@ sendFeedback.addEventListener('click', async () => {
   }
 });
 
-document.getElementById('close').addEventListener('click', () =>
-  document.getElementById('modal').classList.remove('show')
-);
+document.getElementById('refreshStatus').addEventListener('click', () => {
+  if (activeOrderCode) fetchOrderStatus(activeOrderCode);
+});
+
+document.getElementById('copyStatusLink').addEventListener('click', async () => {
+  if (!activeOrderCode) return;
+  try {
+    await navigator.clipboard?.writeText(getOrderShareUrl(activeOrderCode));
+    alert('주문 상태 링크를 복사했어요.');
+  } catch (_) {}
+});
+
+function closeModal() {
+  stopStatusPolling();
+  document.getElementById('modal').classList.remove('show');
+}
+document.getElementById('close').addEventListener('click', closeModal);
 document.getElementById('modal').addEventListener('click', e => {
-  if (e.target.id === 'modal') e.currentTarget.classList.remove('show');
+  if (e.target.id === 'modal') closeModal();
 });
 
 render();
@@ -370,7 +446,9 @@ async function loadPresence() {
   try {
     const res = await fetch(SCRIPT_URL, { cache: 'no-store' });
     const data = await res.json();
-    applyPresence(data.status);
+    if (data && typeof data.status === 'string') {
+      applyPresence(data.status);
+    }
   } catch (err) {
     applyPresence('접속종료');
     console.error('접속 상태 불러오기 실패:', err);
@@ -378,6 +456,15 @@ async function loadPresence() {
 }
 
 loadPresence();
+
+const initialOrder = new URLSearchParams(location.search).get('order');
+if (initialOrder) {
+  activeOrderCode = initialOrder.trim();
+  document.getElementById('summary').innerHTML = '<strong>주문 상태 조회</strong>';
+  document.getElementById('orderNumber').textContent = '주문 번호 · ' + activeOrderCode;
+  document.getElementById('modal').classList.add('show');
+  startStatusPolling(activeOrderCode);
+}
 </script>
 </body>
 </html>
