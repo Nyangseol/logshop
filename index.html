@@ -56,7 +56,7 @@ input:focus,textarea:focus{border-color:#9bad88;box-shadow:0 0 0 3px #dfe8d566}
 .cart-actions{display:flex;gap:10px;margin-top:14px}
 .cart-actions .submit{margin-top:0;flex:1}
 .remove-btn{border:1px solid #d7dcd0;background:#fffdf6;color:#46583d;border-radius:9px;padding:6px 10px;font-size:12px;font-weight:700;cursor:pointer;white-space:nowrap}
-.lookup-grid{display:grid;grid-template-columns:1fr 170px auto;gap:10px;align-items:center}
+.lookup-grid{display:grid;grid-template-columns:1fr 205px auto;gap:10px;align-items:center}
 .lookup-btn{width:auto;margin-top:0;padding:13px 20px;white-space:nowrap}
 footer{text-align:center;color:#9a9e8e;font-size:11px;margin-top:32px;letter-spacing:.04em}
 .modal{display:none;position:fixed;inset:0;background:#26332377;align-items:center;justify-content:center;padding:20px;z-index:30}
@@ -68,6 +68,7 @@ footer{text-align:center;color:#9a9e8e;font-size:11px;margin-top:32px;letter-spa
 .dialog-actions{display:flex;gap:10px;margin-top:14px;flex-wrap:wrap}
 .dialog button{border:0;border-radius:14px;background:var(--green);color:white;padding:13px 16px;font-weight:700;cursor:pointer;flex:1;font-size:13.5px;white-space:nowrap}
 .dialog button.ghost{background:#e7ece0;color:var(--deep)}
+.dialog button.close-x{flex:0 0 40px !important;width:40px !important;height:40px !important;padding:0 !important;border-radius:999px !important;display:grid;place-items:center}
 .dialog button:disabled{opacity:.42;cursor:not-allowed}
 @media(max-width:780px){.products-grid{grid-template-columns:1fr}}
 @media(max-width:650px){.page{padding:14px 12px 40px}.hero{padding:32px 18px 25px}.feedback-card{padding:16px}.lookup-grid{grid-template-columns:1fr;align-items:stretch}.lookup-btn{width:100%}.cart-actions{flex-direction:column}}
@@ -130,14 +131,14 @@ footer{text-align:center;color:#9a9e8e;font-size:11px;margin-top:32px;letter-spa
   <h2 class="section-title">장바구니 및 주문</h2>
   <section class="feedback-card" aria-label="장바구니 및 주문">
     <div id="cartItems" class="cart-items"></div>
-    <label class="field-label" for="nickname">마인크래프트 닉네임</label>
+    <label class="field-label" for="nickname">마인크래프트 닉네임 (정확하게 입력해 주세요)</label>
     <input id="nickname" type="text" maxlength="32" placeholder="예: 냥설">
     <label class="check-row" for="forceRepeat">
       <input id="forceRepeat" type="checkbox">
-      <span>두 번째 이상 주문(32,000G)으로 직접 선택하여 적용합니다.</span>
+      <span>두 번째 주문부터 32000으로 직접 선택하여 적용합니다.</span>
     </label>
     <div class="rule"></div>
-    <div class="notice"><strong>☘ 직접 수령 전용 상품</strong><br>본 상품은 직접 수령만 가능합니다. 요청사항 또는 급하게 필요한 경우 건의사항에 적어 주시기 바랍니다.</div>
+    <div class="notice"><strong>☘ 직접 수령 전용 상품</strong><br>주문할 때 닉네임을 정확하게 적어 주세요. 본 상품은 직접 수령만 가능하며, 요청사항 또는 급하게 필요한 경우 건의사항에 적어 주시기 바랍니다.</div>
     <div class="rule"></div>
     <div class="total"><span>총 주문 금액</span><b id="total">0G</b></div>
     <div class="cart-actions">
@@ -152,7 +153,7 @@ footer{text-align:center;color:#9a9e8e;font-size:11px;margin-top:32px;letter-spa
     <div class="notice" style="margin-bottom:16px"><strong>✦ 닉네임 및 주문 번호 4자리로 조회</strong><br>인게임 닉네임과 주문 번호 숫자 4자리를 함께 입력해야 진행 상태를 확인할 수 있습니다.</div>
     <div class="lookup-grid">
       <input id="lookupNick" type="text" maxlength="32" placeholder="인게임 닉네임 (예: 냥설)">
-      <input id="lookupOrderCode" type="text" maxlength="4" inputmode="numeric" placeholder="주문 번호 4자리 (예: 1234)">
+      <input id="lookupOrderCode" type="text" maxlength="4" inputmode="numeric" placeholder="주문번호 4자리 (1234)">
       <button class="submit lookup-btn" id="lookupBtn" type="button">조회하기</button>
     </div>
     <div class="feedback-msg" id="lookupMsg" aria-live="polite"></div>
@@ -181,15 +182,16 @@ footer{text-align:center;color:#9a9e8e;font-size:11px;margin-top:32px;letter-spa
   <div class="dialog">
     <div class="dialog-top">
       <span class="badge" id="noticeBadge">공지 1 / 2</span>
-      <button type="button" class="ghost" id="closeNoticeX" aria-label="공지 닫기" style="flex:0;width:40px;height:40px;padding:0;border-radius:999px">✕</button>
+      <button type="button" class="ghost close-x" id="closeNoticeX" aria-label="공지 닫기">✕</button>
     </div>
     <div class="notice-page active" id="noticePage1">
-      <h3 id="noticeTitle">수령 안내</h3>
-      <p>장바구니에 원목을 담은 뒤 한 번에 주문할 수 있습니다. 주문 후에는 인게임 닉네임과 주문 번호 4자리로 현재 진행 중인 배달 현황을 확인할 수 있습니다.</p>
+  <h3 id="noticeTitle">수령 안내</h3>
+  <p>장바구니에 원목을 담은 뒤 한 번에 주문할 수 있습니다. 주문할 때 닉네임을 정확하게 적어 주세요. 주문 후에는 인게임 닉네임과 주문 번호 4자리로 현재 진행 중인 배달 현황을 확인할 수 있습니다. 또한 재주문인데 할인 적용이 되지 않았을 경우 냥설에게 디엠 또는 귓주세요!</p>
+</div>
     </div>
     <div class="notice-page" id="noticePage2">
       <h3>배송 및 보관 안내</h3>
-      <p>오전 주문 시 오후 수령 가능하며, 오후 주문 시 늦어도 다음 날 오전에 수령 가능합니다. 완료·취소·보관 처리된 주문은 조회 목록에서 자동으로 숨겨집니다.</p>
+      <p>오전 주문 시 오후 수령 가능하며, 오후 주문 시 늦어도 다음 날 오전에 수령 가능합니다.</p>
     </div>
     <div class="dialog-actions">
       <button type="button" class="ghost" id="prevNotice" disabled>이전</button>
@@ -239,7 +241,7 @@ footer{text-align:center;color:#9a9e8e;font-size:11px;margin-top:32px;letter-spa
 const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbw8iAQB0JeNLh_1t5Z86mtZamLhDzkEHpcbZGTLx_k1kvuF7N0cjgIMpAYhYBpdV8U/exec';
 
 const PRODUCTS = [
-  { id:'charcoal', code:'WOOD · No. 001', name:'숯용 원목', img:'./oak_log.png', firstPrice:35000, repeatPrice:32000, priceMain:'35,000G', priceSub:'첫 주문 · 두 번째부터 32,000G' },
+  { id:'charcoal', code:'WOOD · No. 001', name:'숯용 원목', img:'./oak_log.png', firstPrice:35000, repeatPrice:32000, priceMain:'35,000G', priceSub:'두 번째 주문부터 32000' },
   { id:'pale', code:'WOOD · No. 002', name:'창백나무 원목', img:'./pale_oak_log.png', firstPrice:60000, repeatPrice:60000, priceMain:'60,000G', priceSub:'상자당 60,000G' },
   { id:'cherry', code:'WOOD · No. 003', name:'벚나무 원목', img:'./cherry_log.png', firstPrice:120000, repeatPrice:120000, priceMain:'120,000G', priceSub:'상자당 120,000G' }
 ];
