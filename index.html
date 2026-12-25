@@ -6,7 +6,7 @@
 <title>숲속 원목 상점</title>
 <style>
 :root{--cream:#f8f6ec;--paper:#fffdf6;--sage:#dfe8d5;--green:#647b54;--deep:#40543a;--brown:#80684d;--line:#e5e4d7}
-*{box-sizing:border-box}body{margin:0;background:var(--cream);color:#46513f;font-family:system-ui,-apple-system,"Noto Sans KR",sans-serif}
+*{box-sizing:border-box}body{margin:0;background:var(--cream);color:#46513f;font-family:system-ui,-apple-system,"Noto Sans KR",sans-serif;font-size:14.5px}
 .page{max-width:940px;margin:auto;padding:24px 18px 60px}
 .hero{position:relative;overflow:hidden;border-radius:28px;background:linear-gradient(135deg,#e5ecd9,#f3efdf);padding:42px 28px 36px;text-align:center;border:1px solid #dce4d2}
 .hero:before,.hero:after{content:"";position:absolute;border-radius:50%;background:#ffffff55}
@@ -18,22 +18,21 @@ h1{font-family:Georgia,serif;font-weight:600;font-size:clamp(34px,7vw,54px);lett
 .leaf{font-size:20px;color:#7e966a}
 .section-title{font-family:Georgia,serif;font-size:25px;color:var(--deep);margin:34px 0 15px}
 .products-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
-.product{display:flex;flex-direction:column;background:var(--paper);border:1px solid var(--line);border-radius:24px;padding:18px;box-shadow:0 10px 30px #5964480b}
+.product{display:flex;flex-direction:column;background:var(--paper);border:1px solid var(--line);border-radius:24px;padding:18px;box-shadow:0 10px 30px #5964480b;min-width:0}
 .product-art{height:175px;border-radius:18px;background:linear-gradient(145deg,#e8eddf,#f2eadb);display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden;margin-bottom:14px}
 .product-art:before{content:"";position:absolute;width:140px;height:140px;border-radius:50%;background:#ffffff55}
 .product-art img{position:relative;z-index:1;width:142px;height:142px;object-fit:contain;mix-blend-mode:multiply;filter:contrast(1.06)}
 .tag{font-size:11px;letter-spacing:.12em;color:#8b987b;font-weight:700}
-h2{font-size:22px;margin:6px 0 4px;color:#46583d}
-.desc{font-size:13px;color:#89907f;margin:0 0 12px}
-.price{font-size:22px;font-weight:750;color:var(--green);letter-spacing:-.03em;line-height:1.35;word-break:keep-all}
+h2{font-size:21px;margin:6px 0 8px;color:#46583d}
+.price{font-size:21px;font-weight:750;color:var(--green);letter-spacing:-.03em;line-height:1.35;word-break:keep-all}
 .price small{display:block;font-size:12px;color:#89907f;font-weight:500;margin-top:3px}
 .rule{height:1px;background:var(--line);margin:18px 0}
 .field-label{font-weight:700;font-size:13px;margin:0 0 9px;display:block}
-.qty{display:flex;align-items:center;justify-content:space-between;gap:6px;margin-top:auto;padding-top:16px}
-.qty button{width:32px;height:32px;border:1px solid #d9dfd0;background:#f5f7ef;color:var(--green);border-radius:10px;font-size:18px;cursor:pointer;flex:0 0 32px;display:grid;place-items:center;padding:0}
+.qty{display:grid;grid-template-columns:32px minmax(42px,auto) 32px auto;align-items:center;gap:6px;margin-top:auto;padding-top:16px}
+.qty button{width:32px;height:32px;border:1px solid #d9dfd0;background:#f5f7ef;color:var(--green);border-radius:10px;font-size:18px;cursor:pointer;display:grid;place-items:center;padding:0}
 .qty button:disabled{opacity:.35;cursor:not-allowed}
-.qty span{font-weight:750;font-size:13.5px;min-width:44px;text-align:center;white-space:nowrap}
-.add-btn{flex:0 0 auto;border:0;border-radius:12px;background:var(--green);color:white;padding:8px 12px;font:inherit;font-size:13px;font-weight:700;cursor:pointer;white-space:nowrap;line-height:1.2}
+.qty span{font-weight:750;font-size:13px;text-align:center;white-space:nowrap}
+.add-btn{border:0;border-radius:12px;background:var(--green);color:#fff;padding:8px 12px;font:inherit;font-size:12.5px;font-weight:700;cursor:pointer;white-space:nowrap;line-height:1.2;min-width:52px}
 .add-btn:hover{background:var(--deep)}
 input[type=text],textarea{width:100%;border:1px solid #dfe2d5;background:#fffef9;border-radius:12px;padding:13px 14px;font:inherit;font-size:14px;outline:none;color:#46513f}
 textarea{min-height:92px;resize:vertical;line-height:1.6}
@@ -62,12 +61,12 @@ input:focus,textarea:focus{border-color:#9bad88;box-shadow:0 0 0 3px #dfe8d566}
 footer{text-align:center;color:#9a9e8e;font-size:11px;margin-top:32px;letter-spacing:.04em}
 .modal{display:none;position:fixed;inset:0;background:#26332377;align-items:center;justify-content:center;padding:20px;z-index:30}
 .modal.show{display:flex}.dialog{background:#fffdf6;border-radius:24px;padding:24px;max-width:450px;width:100%;max-height:92vh;overflow:auto;box-shadow:0 20px 70px #0002}
-.dialog h3{margin:0 0 10px;color:var(--deep);font-size:22px;letter-spacing:-.02em}.dialog p{font-size:15px;line-height:1.72;color:#555e4f;word-break:keep-all;margin:0 0 10px}
+.dialog h3{margin:0 0 10px;color:var(--deep);font-size:21px;letter-spacing:-.02em}.dialog p{font-size:14px;line-height:1.68;color:#555e4f;word-break:keep-all;margin:0 0 10px}
 .dialog-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}
-.badge{font-size:12.5px;font-weight:700;padding:6px 12px;border-radius:999px;background:#e7ece0;color:var(--deep)}
+.badge{font-size:12px;font-weight:700;padding:6px 12px;border-radius:999px;background:#e7ece0;color:var(--deep)}
 .notice-page{display:none;min-height:108px}.notice-page.active{display:block}
 .dialog-actions{display:flex;gap:10px;margin-top:14px;flex-wrap:wrap}
-.dialog button{border:0;border-radius:14px;background:var(--green);color:white;padding:13px 16px;font-weight:700;cursor:pointer;flex:1;font-size:14px;white-space:nowrap}
+.dialog button{border:0;border-radius:14px;background:var(--green);color:white;padding:13px 16px;font-weight:700;cursor:pointer;flex:1;font-size:13.5px;white-space:nowrap}
 .dialog button.ghost{background:#e7ece0;color:var(--deep)}
 .dialog button:disabled{opacity:.42;cursor:not-allowed}
 @media(max-width:780px){.products-grid{grid-template-columns:1fr}}
@@ -86,14 +85,15 @@ footer{text-align:center;color:#9a9e8e;font-size:11px;margin-top:32px;letter-spa
 .result-head{display:flex;align-items:center;gap:10px;margin-bottom:12px}
 .result-icon{width:38px;height:38px;display:grid;place-items:center;border-radius:13px;background:#e5eddc;font-size:19px}
 .result-head strong{display:block;color:#46583d;font-size:14px}
-.result-head small{display:block;color:#8b9381;font-size:11px;margin-top:3px}
+.result-head small{display:block;color:#8b9381;font-size:11.5px;margin-top:3px}
 .status-list{display:grid;gap:9px;margin:14px 0}
-.status-item{display:flex;align-items:flex-start;gap:10px;font-size:12px;color:#899080}
+.status-item{display:flex;align-items:flex-start;gap:10px;font-size:12.5px;color:#899080}
 .status-mark{width:20px;height:20px;flex:0 0 20px;border-radius:50%;display:grid;place-items:center;background:#e5e8df;color:#8a9380;font-size:11px}
 .status-item.done .status-mark,.status-item.active .status-mark{background:#6f895e;color:#fff}
 .status-item.done,.status-item.active{color:#536b47;font-weight:700}
-.status-note{font-size:11px;color:#8b9381;line-height:1.6;margin:10px 0 0}
-.order-number{font-size:11px;color:#8b9381;background:#fffdf6;border-radius:9px;padding:8px 10px;margin-top:10px}
+.status-note{font-size:12.5px;color:#66705f;line-height:1.65;margin:12px 0 0}
+.order-number{display:flex;align-items:center;justify-content:space-between;gap:10px;background:#eef3e7;border:1px solid #d5e0c8;color:var(--deep);border-radius:12px;padding:11px 14px;margin-top:12px;font-size:12.5px;font-weight:600}
+.order-number strong{font-size:18px;letter-spacing:.12em;color:var(--green);font-weight:800}
 </style>
 </head>
 <body>
@@ -101,7 +101,7 @@ footer{text-align:center;color:#9a9e8e;font-size:11px;margin-top:32px;letter-spa
   <header class="hero">
     <div class="eyebrow">WOODLAND MARKET</div>
     <h1>숲속 원목 상점</h1>
-    <p class="subtitle">초록빛 숲에서 준비한 원목을 만나보시기 바랍니다.</p>
+    <p class="subtitle">초록빛 숲에서 준비한 원목을 만나보세요.</p>
     <svg class="illustration" viewBox="0 0 480 155" role="img" aria-label="숲과 나무, 작은 버섯 일러스트">
       <path d="M0 132 Q90 85 180 125 T360 116 T480 120 V155 H0Z" fill="#c7d5b7"/>
       <path d="M35 128V65h12v63M28 78l13-30 13 30M23 94l18-34 18 34" fill="#718b61"/>
@@ -239,9 +239,9 @@ footer{text-align:center;color:#9a9e8e;font-size:11px;margin-top:32px;letter-spa
 const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbw8iAQB0JeNLh_1t5Z86mtZamLhDzkEHpcbZGTLx_k1kvuF7N0cjgIMpAYhYBpdV8U/exec';
 
 const PRODUCTS = [
-  { id:'charcoal', code:'WOOD · No. 001', name:'숯용 원목', desc:'숯 제작에 사용하는 원목', img:'./oak_log.png', firstPrice:35000, repeatPrice:32000, priceMain:'35,000G', priceSub:'첫 주문 · 두 번째부터 32,000G' },
-  { id:'pale', code:'WOOD · No. 002', name:'창백나무 원목', desc:'창백나무 원목', img:'./pale_oak_log.png', firstPrice:60000, repeatPrice:60000, priceMain:'60,000G', priceSub:'상자당 60,000G' },
-  { id:'cherry', code:'WOOD · No. 003', name:'벚나무 원목', desc:'벚나무 원목', img:'./cherry_log.png', firstPrice:120000, repeatPrice:120000, priceMain:'120,000G', priceSub:'상자당 120,000G' }
+  { id:'charcoal', code:'WOOD · No. 001', name:'숯용 원목', img:'./oak_log.png', firstPrice:35000, repeatPrice:32000, priceMain:'35,000G', priceSub:'첫 주문 · 두 번째부터 32,000G' },
+  { id:'pale', code:'WOOD · No. 002', name:'창백나무 원목', img:'./pale_oak_log.png', firstPrice:60000, repeatPrice:60000, priceMain:'60,000G', priceSub:'상자당 60,000G' },
+  { id:'cherry', code:'WOOD · No. 003', name:'벚나무 원목', img:'./cherry_log.png', firstPrice:120000, repeatPrice:120000, priceMain:'120,000G', priceSub:'상자당 120,000G' }
 ];
 
 const qtyDraft = { charcoal:1, pale:1, cherry:1 };
@@ -266,6 +266,10 @@ const STEP_MESSAGES = {
 
 function escapeHtml(str) {
   return String(str).replace(/[&<>"']/g, c => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[c]));
+}
+
+function renderOrderCodeBox(code) {
+  document.getElementById('orderNumber').innerHTML = `<span>주문 번호 (4자리)</span><strong>${escapeHtml(code)}</strong>`;
 }
 
 function getOrderCount(nick) {
@@ -316,7 +320,6 @@ function renderProducts() {
       <div class="product-art"><img src="${p.img}" alt="${escapeHtml(p.name)} 이미지"></div>
       <div class="tag">${p.code}</div>
       <h2>${escapeHtml(p.name)}</h2>
-      <p class="desc">${escapeHtml(p.desc)}</p>
       <div class="price">${p.priceMain}<small>${escapeHtml(p.priceSub)}</small></div>
       <div class="qty">
         <button type="button" data-dec="${p.id}" aria-label="수량 줄이기">−</button>
@@ -466,7 +469,7 @@ orderBtn.addEventListener('click', async () => {
     renderCart();
 
     document.getElementById('summary').innerHTML = `품목: ${lines}<br>닉네임: ${escapeHtml(nick)}<br><strong>결제 금액: ${totalPrice.toLocaleString('ko-KR')}G</strong>`;
-    document.getElementById('orderNumber').textContent = '주문 번호 (4자리) · ' + orderCode;
+    renderOrderCodeBox(orderCode);
     renderOrderStep(1, '주문 접수', '');
     document.getElementById('modal').classList.add('show');
     startStatusPolling(nick, orderCode);
@@ -521,7 +524,7 @@ async function openOrderLookup(rawNick, rawCode) {
     lookupMsg.textContent = '';
 
     document.getElementById('summary').innerHTML = `<strong>주문 상태 조회</strong><br>닉네임: ${escapeHtml(nick)}<br>상품: ${escapeHtml(target.itemName || '숯용 원목')} (${Number(target.quantity || 1)}상자)`;
-    document.getElementById('orderNumber').textContent = '주문 번호 (4자리) · ' + code;
+    renderOrderCodeBox(code);
     renderOrderStep(target.step, target.status, target.updatedAt);
     document.getElementById('modal').classList.add('show');
     startStatusPolling(nick, code);
