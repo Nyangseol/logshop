@@ -25,23 +25,23 @@ h1{font-family:Georgia,serif;font-weight:600;font-size:clamp(34px,7vw,54px);lett
 .tag{font-size:11px;letter-spacing:.12em;color:#8b987b;font-weight:700}
 h2{font-size:22px;margin:6px 0 4px;color:#46583d}
 .desc{font-size:13px;color:#89907f;margin:0 0 12px}
-.price{font-size:22px;font-weight:750;color:var(--green);letter-spacing:-.03em}
-.price small{display:block;font-size:12px;color:#89907f;font-weight:500;margin-top:2px}
+.price{font-size:22px;font-weight:750;color:var(--green);letter-spacing:-.03em;line-height:1.35;word-break:keep-all}
+.price small{display:block;font-size:12px;color:#89907f;font-weight:500;margin-top:3px}
 .rule{height:1px;background:var(--line);margin:18px 0}
 .field-label{font-weight:700;font-size:13px;margin:0 0 9px;display:block}
-.qty{display:flex;align-items:center;gap:10px;margin-top:auto;padding-top:14px}
+.qty{display:flex;align-items:center;gap:8px;margin-top:auto;padding-top:16px}
 .qty button{width:34px;height:34px;border:1px solid #d9dfd0;background:#f5f7ef;color:var(--green);border-radius:10px;font-size:19px;cursor:pointer;flex:0 0 34px}
 .qty button:disabled{opacity:.35;cursor:not-allowed}
-.qty span{font-weight:750;font-size:15px;min-width:48px;text-align:center}
-.add-btn{flex:1;border:0;border-radius:12px;background:var(--green);color:white;padding:9px 12px;font:inherit;font-size:13px;font-weight:700;cursor:pointer}
+.qty span{font-weight:750;font-size:14px;min-width:46px;text-align:center;white-space:nowrap}
+.add-btn{flex:0 0 auto;border:0;border-radius:12px;background:var(--green);color:white;padding:9px 14px;font:inherit;font-size:13px;font-weight:700;cursor:pointer;white-space:nowrap}
 .add-btn:hover{background:var(--deep)}
 input[type=text],textarea{width:100%;border:1px solid #dfe2d5;background:#fffef9;border-radius:12px;padding:13px 14px;font:inherit;font-size:14px;outline:none;color:#46513f}
 textarea{min-height:92px;resize:vertical;line-height:1.6}
 input:focus,textarea:focus{border-color:#9bad88;box-shadow:0 0 0 3px #dfe8d566}
-.notice{background:#f1f3e9;border:1px solid #e2e7d8;padding:14px;border-radius:14px;font-size:13px;line-height:1.6;word-break:keep-all}
+.notice{background:#f1f3e9;border:1px solid #e2e7d8;padding:14px;border-radius:14px;font-size:13px;line-height:1.65;word-break:keep-all}
 .notice strong{color:#536b47}
-.check-row{display:flex;align-items:center;gap:8px;margin-top:12px;font-size:13px;color:#46583d;cursor:pointer}
-.check-row input{width:16px;height:16px;accent-color:var(--green);cursor:pointer}
+.check-row{display:flex;align-items:center;gap:8px;margin-top:12px;font-size:13px;color:#46583d;cursor:pointer;word-break:keep-all}
+.check-row input{width:16px;height:16px;accent-color:var(--green);cursor:pointer;flex:0 0 auto}
 .total{display:flex;justify-content:space-between;align-items:center;font-size:14px;font-weight:700}
 .total b{font-size:24px;color:var(--green)}
 .submit{margin-top:14px;width:100%;border:0;border-radius:14px;background:var(--green);color:white;padding:15px;font:inherit;font-weight:700;cursor:pointer;transition:.2s}
@@ -53,7 +53,7 @@ input:focus,textarea:focus{border-color:#9bad88;box-shadow:0 0 0 3px #dfe8d566}
 .feedback-card{background:var(--paper);border:1px solid var(--line);border-radius:24px;padding:22px;box-shadow:0 10px 30px #5964480b}
 .feedback-msg{margin-top:12px;font-size:13px;color:#536b47;font-weight:600;min-height:18px;word-break:keep-all}
 .cart-items,.lookup-list{display:grid;gap:8px;margin-bottom:14px}
-.cart-item,.lookup-item{display:flex;justify-content:space-between;align-items:center;gap:10px;background:#f7f8f1;border:1px solid #e2e7d8;border-radius:12px;padding:11px 13px;font-size:13px}
+.cart-item,.lookup-item{display:flex;justify-content:space-between;align-items:center;gap:10px;background:#f7f8f1;border:1px solid #e2e7d8;border-radius:12px;padding:11px 13px;font-size:13px;word-break:keep-all}
 .cart-actions{display:flex;gap:10px;margin-top:14px}
 .cart-actions .submit{margin-top:0;flex:1}
 .remove-btn{border:1px solid #d7dcd0;background:#fffdf6;color:#46583d;border-radius:9px;padding:6px 10px;font-size:12px;font-weight:700;cursor:pointer;white-space:nowrap}
@@ -61,15 +61,15 @@ input:focus,textarea:focus{border-color:#9bad88;box-shadow:0 0 0 3px #dfe8d566}
 .lookup-btn{width:auto;margin-top:0;padding:13px 20px;white-space:nowrap}
 footer{text-align:center;color:#9a9e8e;font-size:11px;margin-top:32px;letter-spacing:.04em}
 .modal{display:none;position:fixed;inset:0;background:#26332377;align-items:center;justify-content:center;padding:20px;z-index:30}
-.modal.show{display:flex}.dialog{background:#fffdf6;border-radius:22px;padding:25px;max-width:430px;width:100%;max-height:92vh;overflow:auto;box-shadow:0 20px 70px #0002}
-.dialog h3{margin:0 0 8px;color:var(--deep);font-size:21px}.dialog p{font-size:14px;line-height:1.7;color:#5f6858;word-break:keep-all;margin:0 0 10px}
-.dialog-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
-.badge{font-size:12px;font-weight:700;padding:4px 10px;border-radius:999px;background:#e7ece0;color:var(--deep)}
-.notice-page{display:none}.notice-page.active{display:block}
-.dialog-actions{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}
-.dialog button{border:0;border-radius:12px;background:var(--green);color:white;padding:12px 14px;font-weight:700;cursor:pointer;flex:1;font-size:13px}
+.modal.show{display:flex}.dialog{background:#fffdf6;border-radius:24px;padding:24px;max-width:450px;width:100%;max-height:92vh;overflow:auto;box-shadow:0 20px 70px #0002}
+.dialog h3{margin:0 0 10px;color:var(--deep);font-size:22px;letter-spacing:-.02em}.dialog p{font-size:15px;line-height:1.72;color:#555e4f;word-break:keep-all;margin:0 0 10px}
+.dialog-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}
+.badge{font-size:12.5px;font-weight:700;padding:6px 12px;border-radius:999px;background:#e7ece0;color:var(--deep)}
+.notice-page{display:none;min-height:108px}.notice-page.active{display:block}
+.dialog-actions{display:flex;gap:10px;margin-top:14px;flex-wrap:wrap}
+.dialog button{border:0;border-radius:14px;background:var(--green);color:white;padding:13px 16px;font-weight:700;cursor:pointer;flex:1;font-size:14px;white-space:nowrap}
 .dialog button.ghost{background:#e7ece0;color:var(--deep)}
-.dialog button:disabled{opacity:.4;cursor:not-allowed}
+.dialog button:disabled{opacity:.42;cursor:not-allowed}
 @media(max-width:780px){.products-grid{grid-template-columns:1fr}}
 @media(max-width:650px){.page{padding:14px 12px 40px}.hero{padding:32px 18px 25px}.feedback-card{padding:16px}.lookup-grid{grid-template-columns:1fr;align-items:stretch}.lookup-btn{width:100%}.cart-actions{flex-direction:column}}
 
@@ -119,7 +119,7 @@ footer{text-align:center;color:#9a9e8e;font-size:11px;margin-top:32px;letter-spa
       <img class="owner-avatar" src="./avatar.png" alt="냥설 프로필 이미지">
       <div class="owner-meta">
         <strong>냥설</strong>
-        <span id="presenceText" class="presence-text offline"><i id="presenceDot"></i>확인 중입니다.</span>
+        <span id="presenceText" class="presence-text offline"><i id="presenceDot"></i>확인 중</span>
       </div>
     </div>
   </header>
@@ -134,10 +134,10 @@ footer{text-align:center;color:#9a9e8e;font-size:11px;margin-top:32px;letter-spa
     <input id="nickname" type="text" maxlength="32" placeholder="예: 냥설">
     <label class="check-row" for="forceRepeat">
       <input id="forceRepeat" type="checkbox">
-      <span>숯용 원목 두 번째 이상 주문(32,000G)으로 직접 적용합니다.</span>
+      <span>두 번째 이상 주문(32,000G)으로 직접 선택하여 적용합니다.</span>
     </label>
     <div class="rule"></div>
-    <div class="notice"><strong>☘ 직접 수령 전용 상품</strong><br>본 상품은 직접 수령만 가능합니다. 주문 후 게임 내에서 판매자와 수령 일정을 조율해 주시기 바랍니다.</div>
+    <div class="notice"><strong>☘ 직접 수령 전용 상품</strong><br>본 상품은 직접 수령만 가능합니다. 요청사항 또는 급하게 필요한 경우 건의사항에 적어 주시기 바랍니다.</div>
     <div class="rule"></div>
     <div class="total"><span>총 주문 금액</span><b id="total">0G</b></div>
     <div class="cart-actions">
@@ -161,15 +161,15 @@ footer{text-align:center;color:#9a9e8e;font-size:11px;margin-top:32px;letter-spa
 
   <h2 class="section-title">추가 희망 상품 · 건의사항</h2>
   <section class="feedback-card" aria-label="추가 희망 상품 및 건의사항">
-    <div class="notice" style="margin-bottom:16px"><strong>✦ 상점에 바라는 점을 남겨 주시기 바랍니다.</strong><br>원하는 목재 또는 아이템 추가 요청, 가격 및 수령 관련 건의사항을 적어 주시면 디스코드로 냥설에게 전달됩니다.</div>
+    <div class="notice" style="margin-bottom:16px"><strong>✦ 상점에 바라는 점을 남겨 주시기 바랍니다.</strong><br>요청사항 또는 급하게 필요한 경우 건의사항에 적어 주시면 디스코드로 냥설에게 전달됩니다.</div>
     <label class="field-label" for="feedbackNick">닉네임 (선택)</label>
     <input id="feedbackNick" type="text" maxlength="32" placeholder="예: 냥설">
     <div class="rule"></div>
     <label class="field-label" for="requestedItem">추가되었으면 하는 상품</label>
-    <input id="requestedItem" type="text" maxlength="60" placeholder="예: 참나무 원목, 자작나무 원목, 숯 등 추가 요청 사항">
+    <input id="requestedItem" type="text" maxlength="60" placeholder="예: 참나무 원목, 자작나무 원목 등 추가 요청 사항">
     <div class="rule"></div>
     <label class="field-label" for="suggestionText">건의사항 · 기타 의견</label>
-    <textarea id="suggestionText" maxlength="300" placeholder="상점에 바라는 점이나 건의사항을 입력해 주시기 바랍니다."></textarea>
+    <textarea id="suggestionText" maxlength="300" placeholder="요청사항 또는 급하게 필요한 경우 이곳에 적어 주시기 바랍니다."></textarea>
     <button class="submit secondary" id="sendFeedback" type="button">건의사항 보내기</button>
     <div class="feedback-msg" id="feedbackMsg" aria-live="polite"></div>
   </section>
@@ -181,7 +181,7 @@ footer{text-align:center;color:#9a9e8e;font-size:11px;margin-top:32px;letter-spa
   <div class="dialog">
     <div class="dialog-top">
       <span class="badge" id="noticeBadge">공지 1 / 2</span>
-      <button type="button" class="ghost" id="closeNoticeX" style="flex:0;padding:6px 10px">✕</button>
+      <button type="button" class="ghost" id="closeNoticeX" aria-label="공지 닫기" style="flex:0;width:40px;height:40px;padding:0;border-radius:999px">✕</button>
     </div>
     <div class="notice-page active" id="noticePage1">
       <h3 id="noticeTitle">수령 안내</h3>
@@ -189,7 +189,7 @@ footer{text-align:center;color:#9a9e8e;font-size:11px;margin-top:32px;letter-spa
     </div>
     <div class="notice-page" id="noticePage2">
       <h3>배송 및 보관 안내</h3>
-      <p>완료·취소·보관 처리된 주문은 조회 목록에서 자동으로 숨겨집니다. 수령 일정 변경이 필요하면 건의사항으로 남겨 주시기 바랍니다.</p>
+      <p>완료·취소·보관 처리된 주문은 조회 목록에서 자동으로 숨겨집니다. 요청사항 또는 급하게 필요한 경우 건의사항에 적어 주시기 바랍니다.</p>
     </div>
     <div class="dialog-actions">
       <button type="button" class="ghost" id="prevNotice" disabled>이전</button>
@@ -230,7 +230,6 @@ footer{text-align:center;color:#9a9e8e;font-size:11px;margin-top:32px;letter-spa
     </div>
     <div class="dialog-actions">
       <button class="ghost" id="refreshStatus" type="button">상태 새로고침</button>
-      <button class="ghost" id="copyStatusLink" type="button">링크 복사</button>
       <button id="close" type="button">확인</button>
     </div>
   </div>
@@ -240,13 +239,15 @@ footer{text-align:center;color:#9a9e8e;font-size:11px;margin-top:32px;letter-spa
 const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbw8iAQB0JeNLh_1t5Z86mtZamLhDzkEHpcbZGTLx_k1kvuF7N0cjgIMpAYhYBpdV8U/exec';
 
 const PRODUCTS = [
-  { id:'charcoal', code:'WOOD · No. 001', name:'숯용 원목', desc:'숯 제작에 사용하는 원목입니다.', img:'./oak_log.png', firstPrice:35000, repeatPrice:32000, priceMain:'35,000G', priceSub:'첫 주문 · 두 번째부터 32,000G' },
-  { id:'pale', code:'WOOD · No. 002', name:'창백나무 원목', desc:'창백나무 원목입니다.', img:'./pale_oak_log.png', firstPrice:60000, repeatPrice:60000, priceMain:'60,000G', priceSub:'상자당 가격' },
-  { id:'cherry', code:'WOOD · No. 003', name:'벚나무 원목', desc:'벚나무 원목입니다.', img:'./cherry_log.png', firstPrice:120000, repeatPrice:120000, priceMain:'120,000G', priceSub:'상자당 가격' }
+  { id:'charcoal', code:'WOOD · No. 001', name:'숯용 원목', desc:'숯 제작에 사용하는 원목', img:'./oak_log.png', firstPrice:35000, repeatPrice:32000, priceMain:'35,000G', priceSub:'첫 주문 · 두 번째부터 32,000G' },
+  { id:'pale', code:'WOOD · No. 002', name:'창백나무 원목', desc:'창백나무 원목', img:'./pale_oak_log.png', firstPrice:60000, repeatPrice:60000, priceMain:'60,000G', priceSub:'상자당 60,000G' },
+  { id:'cherry', code:'WOOD · No. 003', name:'벚나무 원목', desc:'벚나무 원목', img:'./cherry_log.png', firstPrice:120000, repeatPrice:120000, priceMain:'120,000G', priceSub:'상자당 120,000G' }
 ];
 
 const qtyDraft = { charcoal:1, pale:1, cherry:1 };
 const cart = [];
+const repeatCache = new Map();
+let repeatCheckTimer = null;
 let activeOrderCode = '';
 let activeOrderNick = '';
 let statusTimer = null;
@@ -279,12 +280,34 @@ function incrementOrderCount(nick) {
   localStorage.setItem('nyangseol_order_count_' + clean, String(getOrderCount(clean) + 1));
 }
 
+function isRepeatOrder(nick = nickname.value) {
+  const clean = nick.trim().toLowerCase();
+  if (forceRepeat.checked) return true;
+  if (clean && repeatCache.has(clean)) return Boolean(repeatCache.get(clean));
+  return getOrderCount(nick) >= 1;
+}
+
 function getUnitPrice(product, nick = nickname.value) {
   if (product.id === 'charcoal') {
-    const isRepeat = Boolean(forceRepeat.checked) || getOrderCount(nick) >= 1;
-    return isRepeat ? product.repeatPrice : product.firstPrice;
+    return isRepeatOrder(nick) ? product.repeatPrice : product.firstPrice;
   }
   return product.firstPrice;
+}
+
+async function syncRepeatFromSheet(rawNick) {
+  const clean = String(rawNick || '').trim().toLowerCase();
+  if (!clean) {
+    renderCart();
+    return;
+  }
+  try {
+    const res = await fetch(`${SCRIPT_URL}?mode=repeat&name=${encodeURIComponent(clean)}`, { cache:'no-store' });
+    const data = await res.json();
+    if (data && data.ok) {
+      repeatCache.set(clean, Boolean(data.isRepeat));
+      renderCart();
+    }
+  } catch (_) {}
 }
 
 function renderProducts() {
@@ -317,6 +340,7 @@ function renderCart() {
   let sum = 0;
   box.innerHTML = cart.map((item, idx) => {
     const prod = PRODUCTS.find(p => p.id === item.id);
+    if (!prod) return '';
     const unit = getUnitPrice(prod, nick);
     const line = unit * item.qty;
     sum += line;
@@ -333,9 +357,9 @@ document.getElementById('productGrid').addEventListener('click', e => {
   const dec = e.target.dataset.dec;
   const inc = e.target.dataset.inc;
   const add = e.target.dataset.add;
-  if (dec) { qtyDraft[dec] = Math.max(1, qtyDraft[dec] - 1); document.getElementById('draft-' + dec).textContent = qtyDraft[dec] + '상자'; }
-  if (inc) { qtyDraft[inc] = Math.min(7, qtyDraft[inc] + 1); document.getElementById('draft-' + inc).textContent = qtyDraft[inc] + '상자'; }
-  if (add) {
+  if (dec && qtyDraft[dec] !== undefined) { qtyDraft[dec] = Math.max(1, qtyDraft[dec] - 1); document.getElementById('draft-' + dec).textContent = qtyDraft[dec] + '상자'; }
+  if (inc && qtyDraft[inc] !== undefined) { qtyDraft[inc] = Math.min(7, qtyDraft[inc] + 1); document.getElementById('draft-' + inc).textContent = qtyDraft[inc] + '상자'; }
+  if (add && qtyDraft[add] !== undefined) {
     const existing = cart.find(i => i.id === add);
     if (existing) existing.qty = Math.min(7, existing.qty + qtyDraft[add]);
     else cart.push({ id: add, qty: qtyDraft[add] });
@@ -349,7 +373,11 @@ document.getElementById('cartItems').addEventListener('click', e => {
 });
 
 document.getElementById('clearCart').addEventListener('click', () => { cart.length = 0; renderCart(); });
-nickname.addEventListener('input', renderCart);
+nickname.addEventListener('input', () => {
+  renderCart();
+  clearTimeout(repeatCheckTimer);
+  repeatCheckTimer = setTimeout(() => syncRepeatFromSheet(nickname.value), 350);
+});
 forceRepeat.addEventListener('change', renderCart);
 
 async function postToScript(payload) {
@@ -413,6 +441,7 @@ orderBtn.addEventListener('click', async () => {
     const snapshot = cart.map(i => ({ ...i }));
     for (const item of snapshot) {
       const prod = PRODUCTS.find(p => p.id === item.id);
+      if (!prod) continue;
       const unit = getUnitPrice(prod, nick);
       const lineTotal = unit * item.qty;
       totalPrice += lineTotal;
@@ -428,10 +457,11 @@ orderBtn.addEventListener('click', async () => {
       });
     }
     incrementOrderCount(nick);
+    repeatCache.set(nick.toLowerCase(), true);
     const lines = snapshot.map(i => {
       const prod = PRODUCTS.find(p => p.id === i.id);
-      return `${escapeHtml(prod.name)} ${i.qty}상자`;
-    }).join(', ');
+      return prod ? `${escapeHtml(prod.name)} ${i.qty}상자` : '';
+    }).filter(Boolean).join(', ');
     cart.length = 0;
     renderCart();
 
@@ -489,11 +519,6 @@ async function openOrderLookup(rawNick, rawCode) {
 
     const target = matched[0];
     lookupMsg.textContent = '';
-
-    const url = new URL(location.href);
-    url.searchParams.set('name', nick);
-    url.searchParams.set('order', code);
-    history.replaceState(null, '', url.toString());
 
     document.getElementById('summary').innerHTML = `<strong>주문 상태 조회</strong><br>닉네임: ${escapeHtml(nick)}<br>상품: ${escapeHtml(target.itemName || '숯용 원목')} (${Number(target.quantity || 1)}상자)`;
     document.getElementById('orderNumber').textContent = '주문 번호 (4자리) · ' + code;
@@ -558,30 +583,17 @@ document.getElementById('confirmNotice').addEventListener('click', closeNotice);
 function closeModal() {
   stopStatusPolling();
   document.getElementById('modal').classList.remove('show');
-  const url = new URL(location.href);
-  if (url.searchParams.has('order') || url.searchParams.has('name')) {
-    url.searchParams.delete('order');
-    url.searchParams.delete('name');
-    history.replaceState(null, '', url.toString());
-  }
 }
 document.getElementById('close').addEventListener('click', closeModal);
 document.getElementById('modal').addEventListener('click', e => { if (e.target.id === 'modal') closeModal(); });
 document.getElementById('refreshStatus').addEventListener('click', () => { if (activeOrderNick && activeOrderCode) fetchOrderStatus(activeOrderNick, activeOrderCode); });
-document.getElementById('copyStatusLink').addEventListener('click', async () => {
-  if (!activeOrderNick || !activeOrderCode) return;
-  const url = new URL(location.href);
-  url.searchParams.set('name', activeOrderNick);
-  url.searchParams.set('order', activeOrderCode);
-  try { await navigator.clipboard?.writeText(url.toString()); alert('주문 상태 링크를 복사했습니다.'); } catch (_) {}
-});
 
 // 접속 상태
 const presenceText = document.getElementById('presenceText');
 function applyPresence(statusText) {
   const isOnline = String(statusText).trim() === '접속중';
   presenceText.className = 'presence-text ' + (isOnline ? 'online' : 'offline');
-  presenceText.lastChild.textContent = isOnline ? '접속중입니다.' : '접속종료입니다.';
+  presenceText.lastChild.textContent = isOnline ? '접속중' : '접속종료';
 }
 (async () => {
   try {
@@ -593,15 +605,6 @@ function applyPresence(statusText) {
 
 renderProducts();
 renderCart();
-
-const params = new URLSearchParams(location.search);
-const initialNick = (params.get('name') || '').trim();
-const initialOrder = (params.get('order') || '').trim();
-if (initialNick && /^\d{4}$/.test(initialOrder)) {
-  lookupNick.value = initialNick;
-  lookupOrderCode.value = initialOrder;
-  openOrderLookup(initialNick, initialOrder);
-}
 </script>
 </body>
 </html>
