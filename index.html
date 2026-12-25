@@ -7,79 +7,107 @@
 <style>
 :root{--cream:#f8f6ec;--paper:#fffdf6;--sage:#dfe8d5;--green:#647b54;--deep:#40543a;--brown:#80684d;--line:#e5e4d7}
 *{box-sizing:border-box}body{margin:0;background:var(--cream);color:#46513f;font-family:system-ui,-apple-system,"Noto Sans KR",sans-serif}
-.page{max-width:940px;margin:auto;padding:24px 18px 60px}
-.hero{position:relative;overflow:hidden;border-radius:28px;background:linear-gradient(135deg,#e5ecd9,#f3efdf);padding:42px 28px 36px;text-align:center;border:1px solid #dce4d2}
+.page{max-width:960px;margin:auto;padding:24px 18px 60px}
+.hero{position:relative;overflow:hidden;border-radius:28px;background:linear-gradient(135deg,#e5ecd9,#f3efdf);padding:38px 24px 32px;text-align:center;border:1px solid #dce4d2}
 .hero:before,.hero:after{content:"";position:absolute;border-radius:50%;background:#ffffff55}
 .hero:before{width:180px;height:180px;left:-60px;top:-80px}.hero:after{width:230px;height:230px;right:-100px;bottom:-130px}
 .eyebrow{letter-spacing:.18em;font-size:11px;color:#7d8c6c;font-weight:700}
-h1{font-family:Georgia,serif;font-weight:600;font-size:clamp(34px,7vw,54px);letter-spacing:-.04em;color:var(--deep);margin:12px 0 8px}
+h1{font-family:Georgia,serif;font-weight:600;font-size:clamp(32px,7vw,50px);letter-spacing:-.04em;color:var(--deep);margin:10px 0 6px}
 .subtitle{margin:0;color:#77836d;font-size:14px}
-.illustration{height:155px;max-width:470px;margin:20px auto 0;display:block}
-.leaf{font-size:20px;color:#7e966a}
-.section-title{font-family:Georgia,serif;font-size:25px;color:var(--deep);margin:34px 0 15px}
-.product{display:grid;grid-template-columns:1fr 1fr;gap:24px;background:var(--paper);border:1px solid var(--line);border-radius:24px;padding:22px;box-shadow:0 10px 30px #5964480b}
-.product-art{min-height:245px;border-radius:18px;background:linear-gradient(145deg,#e8eddf,#f2eadb);display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden}
-.product-art:before{content:"";position:absolute;width:190px;height:190px;border-radius:50%;background:#ffffff55}
-.product-info{padding:8px 4px;display:flex;flex-direction:column;justify-content:center}
-.tag{font-size:11px;letter-spacing:.12em;color:#8b987b;font-weight:700}
-h2{font-size:26px;margin:9px 0 5px;color:#46583d}
-.desc{font-size:13px;color:#89907f;margin:0 0 18px}
-.price{font-size:29px;font-weight:750;color:var(--green);letter-spacing:-.04em}
-.price small{font-size:13px;color:#89907f;font-weight:500;letter-spacing:0}
-.rule{height:1px;background:var(--line);margin:20px 0}
-.field-label{font-weight:700;font-size:13px;margin:0 0 9px;display:block}
-.qty{display:flex;align-items:center;gap:18px}
-.qty button{width:38px;height:38px;border:1px solid #d9dfd0;background:#f5f7ef;color:var(--green);border-radius:12px;font-size:22px;cursor:pointer}
+.illustration{height:135px;max-width:440px;margin:16px auto 0;display:block}
+.leaf{font-size:18px;color:#7e966a}
+.section-title{font-family:Georgia,serif;font-size:23px;color:var(--deep);margin:30px 0 13px}
+
+/* 가로 3열 컴팩트 상품 그리드 */
+.products-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.product-card{background:var(--paper);border:1px solid var(--line);border-radius:22px;padding:16px;box-shadow:0 10px 26px #5964480b;display:flex;flex-direction:column}
+.product-art{height:135px;border-radius:16px;background:linear-gradient(145deg,#e8eddf,#f2eadb);display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden;margin-bottom:13px}
+.product-art:before{content:"";position:absolute;width:120px;height:120px;border-radius:50%;background:#ffffff55}
+.product-art img{width:104px;height:104px;object-fit:contain;position:relative;z-index:1}
+.tag{font-size:10px;letter-spacing:.12em;color:#8b987b;font-weight:700}
+.product-card h2{font-size:20px;margin:6px 0 4px;color:#46583d}
+.desc{font-size:12px;color:#89907f;margin:0 0 10px;min-height:18px}
+.price{font-size:22px;font-weight:750;color:var(--green);letter-spacing:-.04em}
+.price small{font-size:11px;color:#89907f;font-weight:500;letter-spacing:0}
+.mini-event{background:#f1f3e9;border:1px solid #e2e7d8;padding:8px 10px;border-radius:10px;font-size:11px;line-height:1.45;margin-top:8px;color:#536b47}
+.rule{height:1px;background:var(--line);margin:14px 0}
+.spacer{flex:1}
+.qty{display:flex;align-items:center;justify-content:space-between;gap:8px;background:#f7f8f1;border:1px solid #e2e7d8;border-radius:12px;padding:4px}
+.qty button{width:32px;height:32px;border:1px solid #d9dfd0;background:#fffdf6;color:var(--green);border-radius:9px;font-size:18px;cursor:pointer;line-height:1}
 .qty button:disabled{opacity:.35;cursor:not-allowed}
-#qty{font-weight:750;font-size:19px;min-width:66px;text-align:center}
-input[type=text],textarea{width:100%;border:1px solid #dfe2d5;background:#fffef9;border-radius:12px;padding:13px 14px;font:inherit;font-size:14px;outline:none;color:#46513f}
-textarea{min-height:92px;resize:vertical;line-height:1.6}
+.qty-num{font-weight:700;font-size:14px;min-width:52px;text-align:center}
+.add-btn{margin-top:10px;width:100%;border:0;border-radius:12px;background:var(--green);color:#fff;padding:11px;font:inherit;font-size:13px;font-weight:700;cursor:pointer;transition:.2s}
+.add-btn:hover{background:var(--deep)}
+.add-btn.added{background:#4f6c40}
+.hint{font-size:11px;color:#939888;margin:7px 0 0;text-align:center}
+
+/* 장바구니 / 공통 카드 */
+.card{background:var(--paper);border:1px solid var(--line);border-radius:22px;padding:20px;box-shadow:0 10px 26px #5964480b}
+.cart-empty{text-align:center;color:#939888;font-size:13px;padding:18px 0}
+.cart-list{display:grid;gap:10px;margin-bottom:14px}
+.cart-item{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:11px 14px;background:#f7f8f1;border:1px solid #e2e7d8;border-radius:14px;font-size:13px}
+.cart-item-info strong{color:#46583d;display:block;font-size:14px}
+.cart-item-info small{color:#7f8776;font-size:12px}
+.cart-item-right{display:flex;align-items:center;gap:10px}
+.cart-item-price{font-weight:700;color:var(--green);white-space:nowrap}
+.del-btn{border:1px solid #d9dfd0;background:#fffdf6;color:#896b5b;border-radius:8px;padding:5px 9px;font-size:11px;font-weight:700;cursor:pointer}
+.del-btn:hover{background:#f5ece8}
+
+.field-label{font-weight:700;font-size:13px;margin:0 0 8px;display:block}
+input[type=text],textarea{width:100%;border:1px solid #dfe2d5;background:#fffef9;border-radius:12px;padding:12px 13px;font:inherit;font-size:14px;outline:none;color:#46513f}
+textarea{min-height:86px;resize:vertical;line-height:1.6}
 input:focus,textarea:focus{border-color:#9bad88;box-shadow:0 0 0 3px #dfe8d566}
-.notice{background:#f1f3e9;border:1px solid #e2e7d8;padding:14px;border-radius:14px;font-size:13px;line-height:1.6}
+.notice{background:#f1f3e9;border:1px solid #e2e7d8;padding:13px;border-radius:13px;font-size:12px;line-height:1.6}
 .notice strong{color:#536b47}
-.check-row{display:flex;align-items:center;gap:8px;margin-top:12px;font-size:13px;color:#46583d;cursor:pointer}
-.check-row input{width:16px;height:16px;accent-color:var(--green);cursor:pointer}
+.check-row{display:flex;align-items:center;gap:8px;margin-top:10px;font-size:12px;color:#46583d;cursor:pointer}
+.check-row input{width:15px;height:15px;accent-color:var(--green);cursor:pointer}
 .total{display:flex;justify-content:space-between;align-items:center;font-size:14px;font-weight:700}
-.total b{font-size:24px;color:var(--green)}
-.submit{margin-top:17px;width:100%;border:0;border-radius:14px;background:var(--green);color:white;padding:15px;font:inherit;font-weight:700;cursor:pointer;transition:.2s}
+.total b{font-size:23px;color:var(--green)}
+.submit{margin-top:15px;width:100%;border:0;border-radius:13px;background:var(--green);color:white;padding:14px;font:inherit;font-weight:700;cursor:pointer;transition:.2s}
 .submit:hover{background:var(--deep)}.submit:disabled{opacity:.4;cursor:not-allowed}
 .submit.secondary{margin-top:12px;background:#798d69}
 .submit.secondary:hover{background:#5c704d}
-.hint{font-size:11px;color:#939888;margin:10px 0 0;text-align:center}
-.feedback-card{background:var(--paper);border:1px solid var(--line);border-radius:24px;padding:22px;box-shadow:0 10px 30px #5964480b}
-.feedback-msg{margin-top:12px;font-size:13px;color:#536b47;font-weight:600;min-height:18px}
+.feedback-msg{margin-top:10px;font-size:13px;color:#536b47;font-weight:600;min-height:18px}
 .lookup-row{display:flex;gap:10px;align-items:center}
-.lookup-btn{width:auto;margin-top:0;padding:13px 20px;white-space:nowrap}
-footer{text-align:center;color:#9a9e8e;font-size:11px;margin-top:32px;letter-spacing:.04em}
-.modal{display:none;position:fixed;inset:0;background:#26332377;align-items:center;justify-content:center;padding:20px;z-index:20}
-.modal.show{display:flex}.dialog{background:#fffdf6;border-radius:22px;padding:25px;max-width:410px;width:100%;max-height:92vh;overflow:auto;box-shadow:0 20px 70px #0002}
-.dialog h3{margin:0 0 8px;color:var(--deep);font-size:22px}.dialog p{font-size:14px;line-height:1.7;color:#697260}
-.dialog-actions{display:flex;gap:8px;margin-top:12px}
-.dialog button{border:0;border-radius:12px;background:var(--green);color:white;padding:12px 14px;font-weight:700;cursor:pointer;flex:1;font-size:13px}
-.dialog button.ghost{background:#e7ece0;color:var(--deep)}
-@media(max-width:650px){.page{padding:14px 12px 40px}.hero{padding:32px 18px 25px}.product{grid-template-columns:1fr;padding:14px;gap:16px}.product-art{min-height:190px}.product-info{padding:4px 3px 8px}.section-title{margin-top:27px}.feedback-card{padding:16px}.lookup-row{flex-direction:column;align-items:stretch}.lookup-btn{width:100%}}
+.lookup-btn{width:auto;margin-top:0;padding:12px 20px;white-space:nowrap}
+footer{text-align:center;color:#9a9e8e;font-size:11px;margin-top:30px;letter-spacing:.04em}
 
-.owner-status{position:relative;z-index:1;display:flex;align-items:center;gap:11px;width:max-content;max-width:100%;margin:22px auto 0;padding:9px 16px 9px 12px;background:#fffdf0b8;border:1px solid #dce4d2;border-radius:18px;text-align:left}
-.owner-avatar{width:46px;height:46px;object-fit:cover;image-rendering:pixelated;border-radius:13px;border:2px solid #fff;box-shadow:0 2px 7px #52634420}
-.owner-meta{display:flex;flex-direction:column;gap:4px;min-width:75px}
+.modal{display:none;position:fixed;inset:0;background:#26332377;align-items:center;justify-content:center;padding:20px;z-index:20}
+.modal.show{display:flex}.dialog{background:#fffdf6;border-radius:22px;padding:24px;max-width:400px;width:100%;max-height:92vh;overflow:auto;box-shadow:0 20px 70px #0002}
+.dialog h3{margin:0 0 8px;color:var(--deep);font-size:20px}.dialog p{font-size:13.5px;line-height:1.65;color:#697260;margin:0}
+.dialog-actions{display:flex;gap:8px;margin-top:16px}
+.dialog button{border:0;border-radius:12px;background:var(--green);color:white;padding:11px 14px;font-weight:700;cursor:pointer;flex:1;font-size:13px}
+.dialog button.ghost{background:#e7ece0;color:var(--deep)}
+
+.owner-status{position:relative;z-index:1;display:flex;align-items:center;gap:11px;width:max-content;max-width:100%;margin:18px auto 0;padding:8px 15px 8px 11px;background:#fffdf0b8;border:1px solid #dce4d2;border-radius:18px;text-align:left}
+.owner-avatar{width:42px;height:42px;object-fit:cover;image-rendering:pixelated;border-radius:12px;border:2px solid #fff;box-shadow:0 2px 7px #52634420}
+.owner-meta{display:flex;flex-direction:column;gap:3px;min-width:70px}
 .owner-meta strong{font-size:13px;color:#46583d}
 .presence-text{font-size:11px;display:flex;align-items:center;gap:5px;color:#8b8e82}
 .presence-text i{width:7px;height:7px;border-radius:50%;background:#a2a69a;display:inline-block}
 .presence-text.online{color:#547b48}.presence-text.online i{background:#6eaa5c;box-shadow:0 0 0 3px #6eaa5c22}
 
-.order-result{display:none;margin-top:16px;padding:16px;border:1px solid #e2e7d8;background:#f7f8f1;border-radius:16px}
+.order-result{display:none;margin-top:14px;padding:15px;border:1px solid #e2e7d8;background:#f7f8f1;border-radius:16px}
 .order-result.show{display:block}
-.result-head{display:flex;align-items:center;gap:10px;margin-bottom:12px}
-.result-icon{width:38px;height:38px;display:grid;place-items:center;border-radius:13px;background:#e5eddc;font-size:19px}
+.result-head{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+.result-icon{width:36px;height:36px;display:grid;place-items:center;border-radius:12px;background:#e5eddc;font-size:18px}
 .result-head strong{display:block;color:#46583d;font-size:14px}
-.result-head small{display:block;color:#8b9381;font-size:11px;margin-top:3px}
-.status-list{display:grid;gap:9px;margin:14px 0}
+.result-head small{display:block;color:#8b9381;font-size:11px;margin-top:2px}
+.status-list{display:grid;gap:8px;margin:12px 0}
 .status-item{display:flex;align-items:flex-start;gap:10px;font-size:12px;color:#899080}
 .status-mark{width:20px;height:20px;flex:0 0 20px;border-radius:50%;display:grid;place-items:center;background:#e5e8df;color:#8a9380;font-size:11px}
 .status-item.done .status-mark,.status-item.active .status-mark{background:#6f895e;color:#fff}
 .status-item.done,.status-item.active{color:#536b47;font-weight:700}
-.status-note{font-size:11px;color:#8b9381;line-height:1.6;margin:10px 0 0}
-.order-number{font-size:11px;color:#8b9381;background:#fffdf6;border-radius:9px;padding:8px 10px;margin-top:10px}
+.status-note{font-size:11px;color:#8b9381;line-height:1.55;margin:8px 0 0}
+.order-number{font-size:11px;color:#8b9381;background:#fffdf6;border-radius:9px;padding:7px 10px;margin-top:8px}
+
+@media(max-width:720px){
+  .products-grid{grid-template-columns:1fr}
+  .product-art{height:120px}
+  .lookup-row{flex-direction:column;align-items:stretch}
+  .lookup-btn{width:100%}
+  .page{padding:14px 12px 40px}
+}
 </style>
 </head>
 <body>
@@ -111,43 +139,90 @@ footer{text-align:center;color:#9a9e8e;font-size:11px;margin-top:32px;letter-spa
   </header>
 
   <h2 class="section-title">판매 상품</h2>
-  <section class="product" aria-label="숯용 원목 주문">
-    <div class="product-art" aria-label="원목 일러스트">
-      <img src="./oak_log.png" alt="숯용 원목 이미지" style="width: 180px; height: 180px; object-fit: contain;">
-    </div>
-    <div class="product-info">
+  <section class="products-grid" aria-label="판매 상품 목록">
+    <!-- 상품 1: 숯용 원목 -->
+    <article class="product-card">
+      <div class="product-art">
+        <img src="./oak_log.png" alt="숯용 원목 이미지">
+      </div>
       <div class="tag">WOOD · No. 001</div>
       <h2>숯용 원목</h2>
       <p class="desc">숯 제작에 사용하는 원목입니다.</p>
-      <div class="price"><span style="text-decoration:line-through;color:#a2a493;font-size:17px;font-weight:500">35,000G</span> <small>/ 정상가</small></div>
-      <div class="notice" style="margin-top:12px"><strong id="eventHeading">✦ 오픈 이벤트 · 2026년 12월 27일까지</strong> <br><span id="eventDescription">모든 주문 30,000G · 12월 28일부터 첫 주문 35,000G, 2번째 주문부터 32,000G</span></div>
+      <div class="price" id="price_charcoal">30,000G <small>/ 상자당</small></div>
+      <div class="mini-event" id="eventBox_charcoal">✦ 오픈 이벤트 (~12/27)<br>이후 첫 주문 35,000G · 재주문 32,000G</div>
+      <div class="spacer"></div>
       <div class="rule"></div>
-      <label class="field-label">주문 수량</label>
       <div class="qty">
-        <button id="minus" type="button" aria-label="수량 줄이기">−</button>
-        <span id="qty">1상자</span>
-        <button id="plus" type="button" aria-label="수량 늘리기">+</button>
+        <button id="minus_charcoal" type="button" aria-label="숯용 원목 수량 줄이기">−</button>
+        <span id="qty_charcoal" class="qty-num">1상자</span>
+        <button id="plus_charcoal" type="button" aria-label="숯용 원목 수량 늘리기">+</button>
       </div>
-      <p class="hint" style="text-align:left;margin-top:8px">최소 1상자 · 최대 7상자</p>
+      <button class="add-btn" id="add_charcoal" type="button">장바구니 담기</button>
+    </article>
+
+    <!-- 상품 2: 창백나무 원목 -->
+    <article class="product-card">
+      <div class="product-art">
+        <img src="./pale_oak_log.png" alt="창백나무 원목 이미지">
+      </div>
+      <div class="tag">WOOD · No. 002</div>
+      <h2>창백나무 원목</h2>
+      <p class="desc">은은한 회백색 빛깔의 원목입니다.</p>
+      <div class="price">65,000G <small>/ 상자당</small></div>
+      <div class="spacer"></div>
       <div class="rule"></div>
-      <label class="field-label" for="nickname">마인크래프트 닉네임</label>
-      <input id="nickname" type="text" maxlength="32" placeholder="닉네임을 입력해주세요">
-      <label class="check-row" for="forceRepeat">
-        <input id="forceRepeat" type="checkbox">
-        <span>2번째 이상 주문(32,000G)으로 직접 적용</span>
-      </label>
+      <div class="qty">
+        <button id="minus_pale" type="button" aria-label="창백나무 원목 수량 줄이기">−</button>
+        <span id="qty_pale" class="qty-num">1상자</span>
+        <button id="plus_pale" type="button" aria-label="창백나무 원목 수량 늘리기">+</button>
+      </div>
+      <button class="add-btn" id="add_pale" type="button">장바구니 담기</button>
+    </article>
+
+    <!-- 상품 3: 벚나무 원목 -->
+    <article class="product-card">
+      <div class="product-art">
+        <img src="./cherry_log.png" alt="벚나무 원목 이미지">
+      </div>
+      <div class="tag">WOOD · No. 003</div>
+      <h2>벚나무 원목</h2>
+      <p class="desc">화사한 분홍빛을 머금은 원목입니다.</p>
+      <div class="price">120,000G <small>/ 상자당</small></div>
+      <div class="spacer"></div>
       <div class="rule"></div>
-      <div class="notice"><strong>☘ 직접 수령 전용 상품</strong><br>본 상품은 직접 수령만 가능합니다. 주문 후 게임 내에서 판매자와 수령 일정을 조율해주세요.</div>
-      <div class="rule"></div>
-      <div class="total"><span>총 주문 금액</span><b id="total">30,000G</b></div>
-      <button class="submit" id="order" type="button" disabled>주문 내용 확인하기</button>
-      <p class="hint">주문 전 닉네임을 정확하게 확인해주세요.</p>
+      <div class="qty">
+        <button id="minus_cherry" type="button" aria-label="벚나무 원목 수량 줄이기">−</button>
+        <span id="qty_cherry" class="qty-num">1상자</span>
+        <button id="plus_cherry" type="button" aria-label="벚나무 원목 수량 늘리기">+</button>
+      </div>
+      <button class="add-btn" id="add_cherry" type="button">장바구니 담기</button>
+    </article>
+  </section>
+  <p class="hint">상품별 최소 1상자 · 최대 7상자까지 담을 수 있습니다.</p>
+
+  <h2 class="section-title">장바구니 · 주문하기</h2>
+  <section class="card" aria-label="장바구니 및 주문">
+    <div id="cartContainer">
+      <div class="cart-empty">장바구니가 비어 있어요. 위에서 원하는 원목을 담아주세요.</div>
     </div>
+    <div class="rule"></div>
+    <label class="field-label" for="nickname">마인크래프트 닉네임</label>
+    <input id="nickname" type="text" maxlength="32" placeholder="닉네임을 입력해주세요">
+    <label class="check-row" id="repeatRow" for="forceRepeat">
+      <input id="forceRepeat" type="checkbox">
+      <span>숯용 원목 2번째 이상 주문(32,000G)으로 직접 적용</span>
+    </label>
+    <div class="rule"></div>
+    <div class="notice"><strong>☘ 직접 수령 전용 상품</strong><br>주문 후 게임 내에서 판매자(냥설)와 수령 일정을 조율해 직접 수령해주세요.</div>
+    <div class="rule"></div>
+    <div class="total"><span>총 주문 금액</span><b id="cartTotal">0G</b></div>
+    <button class="submit" id="orderBtn" type="button" disabled>한 번에 주문하기</button>
+    <p class="hint">주문 전 닉네임과 담은 수량을 정확하게 확인해주세요.</p>
   </section>
 
   <h2 class="section-title">주문 현황 조회</h2>
-  <section class="feedback-card" aria-label="주문 현황 조회">
-    <div class="notice" style="margin-bottom:16px"><strong>✦ 주문 번호로 진행 상태 확인</strong><br>주문 접수 후 발급된 번호(예: WOOD-12345678)를 입력하면 현재 단계를 바로 확인할 수 있어요.</div>
+  <section class="card" aria-label="주문 현황 조회">
+    <div class="notice" style="margin-bottom:14px"><strong>✦ 주문 번호로 진행 상태 확인</strong><br>주문 접수 후 발급된 번호(예: WOOD-12345678)를 입력하면 현재 단계를 바로 확인할 수 있어요.</div>
     <label class="field-label" for="lookupOrderId">주문 번호</label>
     <div class="lookup-row">
       <input id="lookupOrderId" type="text" maxlength="24" placeholder="예: WOOD-12345678">
@@ -157,8 +232,8 @@ footer{text-align:center;color:#9a9e8e;font-size:11px;margin-top:32px;letter-spa
   </section>
 
   <h2 class="section-title">추가 희망 상품 · 건의사항</h2>
-  <section class="feedback-card" aria-label="추가 희망 상품 및 건의사항">
-    <div class="notice" style="margin-bottom:16px"><strong>✦ 상점에 바라는 점을 남겨주세요</strong><br>원하는 목재/아이템 추가 요청, 가격·수령 관련 건의사항을 편하게 적어주시면 냥설에게 전달됩니다.</div>
+  <section class="card" aria-label="추가 희망 상품 및 건의사항">
+    <div class="notice" style="margin-bottom:14px"><strong>✦ 상점에 바라는 점을 남겨주세요</strong><br>원하는 목재/아이템 추가 요청, 가격·수령 관련 건의사항을 편하게 적어주시면 냥설에게 전달됩니다.</div>
     <label class="field-label" for="feedbackNick">닉네임 (선택)</label>
     <input id="feedbackNick" type="text" maxlength="32" placeholder="닉네임을 남기면 답변에 참고할 수 있어요">
     <div class="rule"></div>
@@ -173,6 +248,22 @@ footer{text-align:center;color:#9a9e8e;font-size:11px;margin-top:32px;letter-spa
   <footer>✧ 작은 숲의 원목 상점 ✧</footer>
 </main>
 
+<!-- 필독 안내 팝업 -->
+<div class="modal" id="noticeModal" role="dialog" aria-modal="true" aria-labelledby="noticeTitle">
+  <div class="dialog">
+    <h3 id="noticeTitle">✦ 필독 안내</h3>
+    <p>
+      <strong>본 상점의 모든 상품은 직접 수령 전용입니다.</strong><br>
+      택배나 자동 지급은 지원하지 않으며, 주문 접수 후 게임 내에서 판매자(냥설)와 수령 일정을 조율해 직접 수령해주세요.
+    </p>
+    <div class="dialog-actions">
+      <button class="ghost" id="noticeDontShow" type="button">다시 보지 않기</button>
+      <button id="noticeClose" type="button">확인</button>
+    </div>
+  </div>
+</div>
+
+<!-- 주문 확인 / 조회 모달 -->
 <div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="dialogTitle">
   <div class="dialog">
     <h3 id="dialogTitle">주문 접수 알림</h3>
@@ -202,25 +293,28 @@ footer{text-align:center;color:#9a9e8e;font-size:11px;margin-top:32px;letter-spa
     </div>
   </div>
 </div>
-<script>
-const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbz_910iYoMqMfWGCuTfROYlUfKuzPcjQl_sjezfhFMqEQpk6ChE-3ltEF5xeOD7_jU/exec';
 
-let quantity = 1;
+<script>
+const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbwF4jA3GrXRbO-zUENW6wvRBV2WOPxK8puLiXPSAkgdmuTgoS3-IFsLOiNb29GIrAI/exec';
+const eventEnd = new Date('2026-12-27T23:59:59+09:00');
+
 let activeOrderCode = '';
 let statusTimer = null;
 
-const regularPrice = 35000;
-const eventPrice = 30000;
-const firstOrderPrice = 35000;
-const repeatPrice = 32000;
-const eventEnd = new Date('2026-12-27T23:59:59+09:00');
-const qty = document.getElementById('qty');
-const total = document.getElementById('total');
-const minus = document.getElementById('minus');
-const plus = document.getElementById('plus');
+const products = {
+  charcoal: { name: '숯용 원목', qty: 1, basePrice: 35000, eventPrice: 30000, repeatPrice: 32000 },
+  pale: { name: '창백나무 원목', qty: 1, basePrice: 65000 },
+  cherry: { name: '벚나무 원목', qty: 1, basePrice: 120000 }
+};
+
+// 장바구니: { charcoal: 2, pale: 1 } 형태
+const cart = {};
+
 const nickname = document.getElementById('nickname');
 const forceRepeat = document.getElementById('forceRepeat');
-const order = document.getElementById('order');
+const cartContainer = document.getElementById('cartContainer');
+const cartTotal = document.getElementById('cartTotal');
+const orderBtn = document.getElementById('orderBtn');
 
 const STEP_MESSAGES = {
   1: '주문이 접수 되었습니다. 판매자가 확인 후 게임 내에서 연락드릴 예정입니다.',
@@ -239,47 +333,106 @@ function escapeHtml(str) {
 function getOrderKey(nick) {
   return 'nyangseol_order_count_' + nick.trim().toLowerCase();
 }
-
 function getOrderCount(nick) {
   const clean = nick.trim().toLowerCase();
   if (!clean) return 0;
   return Number(localStorage.getItem(getOrderKey(clean)) || 0);
 }
-
 function incrementOrderCount(nick) {
   const clean = nick.trim().toLowerCase();
   if (!clean) return;
-  const key = getOrderKey(clean);
-  localStorage.setItem(key, String(getOrderCount(clean) + 1));
+  localStorage.setItem(getOrderKey(clean), String(getOrderCount(clean) + 1));
 }
 
-function getPricingInfo(nick = nickname.value) {
-  const isEventActive = new Date() <= eventEnd;
-  if (isEventActive) {
-    return { unitPrice: eventPrice, label: '오픈 이벤트 가격', isEventActive: true };
-  }
+function getUnitPrice(key, nick = nickname.value) {
+  if (key !== 'charcoal') return products[key].basePrice;
+  if (new Date() <= eventEnd) return products.charcoal.eventPrice;
   const isRepeat = Boolean(forceRepeat.checked) || getOrderCount(nick) >= 1;
-  return {
-    unitPrice: isRepeat ? repeatPrice : firstOrderPrice,
-    label: isRepeat ? '2번째 이상 주문 가격' : '첫 주문 가격',
-    isEventActive: false
-  };
+  return isRepeat ? products.charcoal.repeatPrice : products.charcoal.basePrice;
 }
 
-function render() {
-  const pricing = getPricingInfo();
-  document.getElementById('eventHeading').textContent = pricing.isEventActive
-    ? '✦ 오픈 이벤트 · 2026년 12월 27일까지'
-    : '✦ 12월 28일 이후 가격 정책';
-  document.getElementById('eventDescription').textContent = pricing.isEventActive
-    ? '모든 주문 30,000G · 12월 28일부터 첫 주문 35,000G, 2번째 주문부터 32,000G'
-    : '첫 주문 35,000G · 2번째 주문부터 32,000G';
-  qty.textContent = quantity + '상자';
-  total.textContent = (quantity * pricing.unitPrice).toLocaleString('ko-KR') + 'G';
-  minus.disabled = quantity === 1;
-  plus.disabled = quantity === 7;
-  order.disabled = !nickname.value.trim();
+function renderProducts() {
+  const isEvent = new Date() <= eventEnd;
+  const charcoalPrice = getUnitPrice('charcoal');
+  document.getElementById('price_charcoal').innerHTML =
+    `${charcoalPrice.toLocaleString('ko-KR')}G <small>/ 상자당</small>`;
+  document.getElementById('eventBox_charcoal').innerHTML = isEvent
+    ? '✦ 오픈 이벤트 (~12/27)<br>이후 첫 주문 35,000G · 재주문 32,000G'
+    : '✦ 12/28 이후 가격 정책<br>첫 주문 35,000G · 재주문 32,000G';
+
+  Object.keys(products).forEach(key => {
+    const q = products[key].qty;
+    document.getElementById(`qty_${key}`).textContent = q + '상자';
+    document.getElementById(`minus_${key}`).disabled = q <= 1;
+    document.getElementById(`plus_${key}`).disabled = q >= 7;
+  });
 }
+
+function renderCart() {
+  const keys = Object.keys(cart).filter(k => cart[k] > 0);
+  if (keys.length === 0) {
+    cartContainer.innerHTML = '<div class="cart-empty">장바구니가 비어 있어요. 위에서 원하는 원목을 담아주세요.</div>';
+    cartTotal.textContent = '0G';
+    orderBtn.disabled = true;
+    return;
+  }
+
+  let sum = 0;
+  const html = keys.map(key => {
+    const q = cart[key];
+    const unit = getUnitPrice(key);
+    const linePrice = q * unit;
+    sum += linePrice;
+    return `
+      <div class="cart-item">
+        <div class="cart-item-info">
+          <strong>${escapeHtml(products[key].name)}</strong>
+          <small>${q}상자 × ${unit.toLocaleString('ko-KR')}G</small>
+        </div>
+        <div class="cart-item-right">
+          <span class="cart-item-price">${linePrice.toLocaleString('ko-KR')}G</span>
+          <button class="del-btn" type="button" data-del="${key}">삭제</button>
+        </div>
+      </div>`;
+  }).join('');
+
+  cartContainer.innerHTML = `<div class="cart-list">${html}</div>`;
+  cartContainer.querySelectorAll('[data-del]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      delete cart[btn.dataset.del];
+      renderCart();
+    });
+  });
+
+  cartTotal.textContent = sum.toLocaleString('ko-KR') + 'G';
+  orderBtn.disabled = !nickname.value.trim();
+}
+
+Object.keys(products).forEach(key => {
+  document.getElementById(`minus_${key}`).addEventListener('click', () => {
+    if (products[key].qty > 1) { products[key].qty--; renderProducts(); }
+  });
+  document.getElementById(`plus_${key}`).addEventListener('click', () => {
+    if (products[key].qty < 7) { products[key].qty++; renderProducts(); }
+  });
+  document.getElementById(`add_${key}`).addEventListener('click', e => {
+    const addQty = products[key].qty;
+    cart[key] = Math.min(7, (cart[key] || 0) + addQty);
+    products[key].qty = 1;
+    renderProducts();
+    renderCart();
+    const btn = e.currentTarget;
+    btn.textContent = '담겼어요 ✓';
+    btn.classList.add('added');
+    setTimeout(() => {
+      btn.textContent = '장바구니 담기';
+      btn.classList.remove('added');
+    }, 900);
+  });
+});
+
+nickname.addEventListener('input', () => { renderProducts(); renderCart(); });
+forceRepeat.addEventListener('change', () => { renderProducts(); renderCart(); });
 
 function renderOrderStep(step, statusLabel, updatedAt) {
   const n = Math.min(5, Math.max(1, Number(step) || 1));
@@ -287,15 +440,9 @@ function renderOrderStep(step, statusLabel, updatedAt) {
     const s = Number(el.dataset.step);
     const mark = el.querySelector('.status-mark');
     el.classList.remove('done', 'active');
-    if (s < n) {
-      el.classList.add('done');
-      mark.textContent = '✓';
-    } else if (s === n) {
-      el.classList.add('active');
-      mark.textContent = String(s);
-    } else {
-      mark.textContent = String(s);
-    }
+    if (s < n) { el.classList.add('done'); mark.textContent = '✓'; }
+    else if (s === n) { el.classList.add('active'); mark.textContent = String(s); }
+    else { mark.textContent = String(s); }
   });
   const timeText = updatedAt
     ? new Date(updatedAt).toLocaleTimeString('ko-KR', { hour: '2-digit', minute: '2-digit' })
@@ -315,9 +462,7 @@ async function fetchOrderStatus(orderCode) {
   try {
     const res = await fetch(`${SCRIPT_URL}?orderId=${encodeURIComponent(orderCode)}`, { cache: 'no-store' });
     const data = await res.json();
-    if (data && data.ok) {
-      renderOrderStep(data.step, data.status, data.updatedAt);
-    }
+    if (data && data.ok) renderOrderStep(data.step, data.status, data.updatedAt);
   } catch (_) {}
 }
 
@@ -327,12 +472,8 @@ function startStatusPolling(orderCode) {
   fetchOrderStatus(orderCode);
   statusTimer = setInterval(() => fetchOrderStatus(activeOrderCode), 30000);
 }
-
 function stopStatusPolling() {
-  if (statusTimer) {
-    clearInterval(statusTimer);
-    statusTimer = null;
-  }
+  if (statusTimer) { clearInterval(statusTimer); statusTimer = null; }
 }
 
 async function postToScript(payload) {
@@ -344,40 +485,46 @@ async function postToScript(payload) {
   });
 }
 
-minus.addEventListener('click', () => { if (quantity > 1) { quantity--; render(); } });
-plus.addEventListener('click', () => { if (quantity < 7) { quantity++; render(); } });
-nickname.addEventListener('input', render);
-forceRepeat.addEventListener('change', render);
-
-order.addEventListener('click', async () => {
+orderBtn.addEventListener('click', async () => {
   const nick = nickname.value.trim();
-  if (!nick) return;
+  const keys = Object.keys(cart).filter(k => cart[k] > 0);
+  if (!nick || keys.length === 0) return;
 
-  const pricing = getPricingInfo(nick);
-  const unitPrice = pricing.unitPrice;
-  const totalPrice = quantity * unitPrice;
+  let totalQty = 0;
+  let totalPrice = 0;
+  const itemSummaryArr = keys.map(key => {
+    const q = cart[key];
+    const unit = getUnitPrice(key, nick);
+    totalQty += q;
+    totalPrice += q * unit;
+    return `${products[key].name} ${q}상자`;
+  });
+
+  const itemName = itemSummaryArr.join(', ');
+  const unitPrice = keys.length === 1 ? getUnitPrice(keys[0], nick) : 0;
   const orderCode = 'WOOD-' + Date.now().toString().slice(-8);
 
-  order.disabled = true;
-  order.textContent = '주문 전송 중...';
+  orderBtn.disabled = true;
+  orderBtn.textContent = '주문 전송 중...';
 
   try {
     await postToScript({
       type: 'order',
       orderCode,
+      itemName,
       nickname: nick,
-      quantity,
+      quantity: totalQty,
       unitPrice,
-      totalPrice,
-      priceTier: pricing.label
+      totalPrice
     });
 
-    incrementOrderCount(nick);
+    if (cart.charcoal) incrementOrderCount(nick);
+    Object.keys(cart).forEach(k => delete cart[k]);
+    renderCart();
 
     document.getElementById('summary').innerHTML =
-      '상품: 숯용 원목<br>가격 적용: ' + escapeHtml(pricing.label) +
-      '<br>수량: ' + quantity + '상자' +
-      '<br>상자당 가격: ' + unitPrice.toLocaleString('ko-KR') + 'G' +
+      '상품: ' + escapeHtml(itemName) +
+      '<br>총 수량: ' + totalQty + '상자' +
       '<br>마인크래프트 닉네임: ' + escapeHtml(nick) +
       '<br>수령 방법: 직접 수령' +
       '<br><strong>결제 금액: ' + totalPrice.toLocaleString('ko-KR') + 'G</strong>';
@@ -386,13 +533,12 @@ order.addEventListener('click', async () => {
     renderOrderStep(1, '주문 접수', '');
     document.getElementById('modal').classList.add('show');
     startStatusPolling(orderCode);
-    render();
   } catch (err) {
     alert('주문 전송 중 오류가 발생했습니다. 잠시 후 다시 시도해주세요.');
     console.error(err);
   } finally {
-    order.textContent = '주문 내용 확인하기';
-    order.disabled = !nickname.value.trim();
+    orderBtn.textContent = '한 번에 주문하기';
+    renderCart();
   }
 });
 
@@ -402,32 +548,26 @@ const lookupMsg = document.getElementById('lookupMsg');
 
 async function openOrderLookup(rawCode) {
   const code = String(rawCode || '').trim().toUpperCase();
-  if (!code) {
-    lookupMsg.textContent = '주문 번호를 입력해주세요.';
-    return;
-  }
+  if (!code) { lookupMsg.textContent = '주문 번호를 입력해주세요.'; return; }
 
   lookupBtn.disabled = true;
   lookupMsg.textContent = '조회 중...';
-
   try {
     const res = await fetch(`${SCRIPT_URL}?orderId=${encodeURIComponent(code)}`, { cache: 'no-store' });
     const data = await res.json();
-
     if (!data || !data.ok) {
       lookupMsg.textContent = '해당 주문 번호를 찾지 못했어요. 입력을 다시 확인해주세요.';
       return;
     }
-
     lookupMsg.textContent = '';
     activeOrderCode = code;
-
     const url = new URL(location.href);
     url.searchParams.set('order', code);
     history.replaceState(null, '', url.toString());
 
+    const itemText = data.itemName ? `<br>상품: ${escapeHtml(data.itemName)}` : '';
     const nickText = data.nickname ? `<br>닉네임: ${escapeHtml(data.nickname)}` : '';
-    document.getElementById('summary').innerHTML = `<strong>주문 상태 조회</strong>${nickText}`;
+    document.getElementById('summary').innerHTML = `<strong>주문 상태 조회</strong>${itemText}${nickText}`;
     document.getElementById('orderNumber').textContent = '주문 번호 · ' + code;
     renderOrderStep(data.step, data.status, data.updatedAt);
     document.getElementById('modal').classList.add('show');
@@ -441,27 +581,21 @@ async function openOrderLookup(rawCode) {
 }
 
 lookupBtn.addEventListener('click', () => openOrderLookup(lookupOrderId.value));
-lookupOrderId.addEventListener('keydown', e => {
-  if (e.key === 'Enter') openOrderLookup(lookupOrderId.value);
-});
+lookupOrderId.addEventListener('keydown', e => { if (e.key === 'Enter') openOrderLookup(lookupOrderId.value); });
 
 const sendFeedback = document.getElementById('sendFeedback');
 const feedbackMsg = document.getElementById('feedbackMsg');
-
 sendFeedback.addEventListener('click', async () => {
   const nick = document.getElementById('feedbackNick').value.trim() || '익명';
   const requestedItem = document.getElementById('requestedItem').value.trim();
   const suggestion = document.getElementById('suggestionText').value.trim();
-
   if (!requestedItem && !suggestion) {
     feedbackMsg.textContent = '추가 희망 상품이나 건의사항 중 하나 이상 입력해주세요.';
     return;
   }
-
   sendFeedback.disabled = true;
   sendFeedback.textContent = '보내는 중...';
   feedbackMsg.textContent = '';
-
   try {
     await postToScript({ type: 'feedback', nickname: nick, requestedItem, suggestion });
     document.getElementById('requestedItem').value = '';
@@ -479,7 +613,6 @@ sendFeedback.addEventListener('click', async () => {
 document.getElementById('refreshStatus').addEventListener('click', () => {
   if (activeOrderCode) fetchOrderStatus(activeOrderCode);
 });
-
 document.getElementById('copyStatusLink').addEventListener('click', async () => {
   if (!activeOrderCode) return;
   try {
@@ -502,28 +635,39 @@ document.getElementById('modal').addEventListener('click', e => {
   if (e.target.id === 'modal') closeModal();
 });
 
-render();
-
 const presenceText = document.getElementById('presenceText');
 function applyPresence(statusText) {
   const isOnline = String(statusText).trim() === '접속중';
   presenceText.className = 'presence-text ' + (isOnline ? 'online' : 'offline');
   presenceText.lastChild.textContent = isOnline ? '접속중' : '접속종료';
 }
-
 async function loadPresence() {
   try {
     const res = await fetch(SCRIPT_URL, { cache: 'no-store' });
     const data = await res.json();
-    if (data && typeof data.status === 'string') {
-      applyPresence(data.status);
-    }
+    if (data && typeof data.status === 'string') applyPresence(data.status);
   } catch (err) {
     applyPresence('접속종료');
-    console.error('접속 상태 불러오기 실패:', err);
   }
 }
 
+// 필독 안내 팝업
+const NOTICE_KEY = 'nyangseol_hide_pickup_notice';
+const noticeModal = document.getElementById('noticeModal');
+if (noticeModal && localStorage.getItem(NOTICE_KEY) !== '1') {
+  noticeModal.classList.add('show');
+}
+document.getElementById('noticeClose')?.addEventListener('click', () => noticeModal.classList.remove('show'));
+document.getElementById('noticeDontShow')?.addEventListener('click', () => {
+  localStorage.setItem(NOTICE_KEY, '1');
+  noticeModal.classList.remove('show');
+});
+noticeModal?.addEventListener('click', e => {
+  if (e.target.id === 'noticeModal') noticeModal.classList.remove('show');
+});
+
+renderProducts();
+renderCart();
 loadPresence();
 
 const initialOrder = new URLSearchParams(location.search).get('order');
