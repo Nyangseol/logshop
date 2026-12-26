@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>숲속 원목 상점</title>
+<title>작은 숲속 원목 상점</title>
 <style>
 :root{--cream:#f8f6ec;--paper:#fffdf6;--sage:#dfe8d5;--green:#647b54;--deep:#40543a;--brown:#80684d;--line:#e5e4d7}
 *{box-sizing:border-box}body{margin:0;background:var(--cream);color:#46513f;font-family:system-ui,-apple-system,"Noto Sans KR",sans-serif;font-size:14.5px}
@@ -172,7 +172,7 @@ footer{text-align:center;color:#9a9e8e;font-size:11px;margin-top:32px;letter-spa
     <button class="submit secondary" id="sendFeedback" type="button">건의사항 보내기</button>
     <div class="feedback-msg" id="feedbackMsg" aria-live="polite"></div>
   </section>
-  <footer>✧ 작은 숲의 원목 상점 ✧</footer>
+  <footer>✧ 작은 숲속 원목 상점 ✧</footer>
 </main>
 
 <!-- 2페이지 공지 모달 -->
@@ -250,7 +250,7 @@ const LEGACY_REPEAT_NICKS = new Set([
 ]);
 
 const PRODUCTS = [
-  { id:'charcoal', code:'WOOD · No. 001', name:'숯용 원목', img:'./oak_log.png', firstPrice:35000, repeatPrice:32000, priceMain:'35,000G', priceSub:'두 번째 주문부터 32000' },
+  { id:'charcoal', code:'WOOD · No. 001', name:'숯용 원목', img:'./oak_log.png', firstPrice:35000, repeatPrice:32000, priceMain:'35,000G', priceSub:'두 번째 주문부터 32,000G' },
   { id:'pale', code:'WOOD · No. 002', name:'창백나무 원목', img:'./pale_oak_log.png', firstPrice:60000, repeatPrice:60000, priceMain:'60,000G', priceSub:'상자당 60,000G' },
   { id:'cherry', code:'WOOD · No. 003', name:'벚나무 원목', img:'./cherry_log.png', firstPrice:120000, repeatPrice:120000, priceMain:'120,000G', priceSub:'상자당 120,000G' }
 ];
@@ -481,148 +481,3 @@ orderBtn.addEventListener('click', async () => {
       return prod ? `${escapeHtml(prod.name)} ${i.qty}상자` : '';
     }).filter(Boolean).join(', ');
     cart.length = 0;
-    renderCart();
-
-    document.getElementById('summary').innerHTML = `품목: ${lines}<br>닉네임: ${escapeHtml(nick)}<br><strong>결제 금액: ${totalPrice.toLocaleString('ko-KR')}G</strong>`;
-    renderOrderCodeBox(orderCode);
-    renderOrderStep(1, '주문 접수', '');
-    document.getElementById('modal').classList.add('show');
-    startStatusPolling(nick, orderCode);
-  } catch (err) {
-    alert('주문 전송 중 오류가 발생했습니다. 잠시 후 다시 시도해 주시기 바랍니다.');
-    console.error(err);
-  } finally {
-    orderBtn.textContent = '주문하기';
-    renderCart();
-  }
-});
-
-// 닉네임 + 주문 번호 4자리 조회
-const lookupNick = document.getElementById('lookupNick');
-const lookupOrderCode = document.getElementById('lookupOrderCode');
-const lookupBtn = document.getElementById('lookupBtn');
-const lookupMsg = document.getElementById('lookupMsg');
-const lookupList = document.getElementById('lookupList');
-
-async function openOrderLookup(rawNick, rawCode) {
-  const nick = String(rawNick || '').trim();
-  const code = String(rawCode || '').trim();
-  lookupList.innerHTML = '';
-
-  if (!nick || !code) {
-    lookupMsg.textContent = '인게임 닉네임과 주문 번호 4자리를 모두 입력해 주시기 바랍니다.';
-    return;
-  }
-  if (!/^\d{4}$/.test(code)) {
-    lookupMsg.textContent = '주문 번호는 숫자 4자리로 입력해 주시기 바랍니다.';
-    return;
-  }
-
-  lookupBtn.disabled = true;
-  lookupMsg.textContent = '조회 중입니다.';
-
-  try {
-    const res = await fetch(`${SCRIPT_URL}?mode=lookup&name=${encodeURIComponent(nick)}&orderId=${encodeURIComponent(code)}`, { cache:'no-store' });
-    const data = await res.json();
-    const orders = Array.isArray(data && data.orders) ? data.orders : [];
-    const matched = orders.filter(o =>
-      String(o.orderId || '').trim() === code &&
-      (!o.nickname || String(o.nickname).trim().toLowerCase() === nick.toLowerCase())
-    );
-
-    if (!data || !data.ok || matched.length === 0) {
-      lookupMsg.textContent = '입력하신 닉네임과 주문 번호 4자리에 일치하는 진행 중 주문이 없습니다.';
-      return;
-    }
-
-    const target = matched[0];
-    lookupMsg.textContent = '';
-
-    document.getElementById('summary').innerHTML = `<strong>주문 상태 조회</strong><br>닉네임: ${escapeHtml(nick)}<br>상품: ${escapeHtml(target.itemName || '숯용 원목')} (${Number(target.quantity || 1)}상자)`;
-    renderOrderCodeBox(code);
-    renderOrderStep(target.step, target.status, target.updatedAt);
-    document.getElementById('modal').classList.add('show');
-    startStatusPolling(nick, code);
-
-    lookupList.innerHTML = matched.map(o =>
-      `<div class="lookup-item"><span><strong>${escapeHtml(o.orderId)}</strong> · ${escapeHtml(o.nickname || nick)} · ${escapeHtml(o.itemName || '숯용 원목')} (${Number(o.quantity || 1)}상자)</span><b>${escapeHtml(o.status)}</b></div>`
-    ).join('');
-  } catch (err) {
-    lookupMsg.textContent = '조회 중 오류가 발생했습니다. 잠시 후 다시 시도해 주시기 바랍니다.';
-    console.error(err);
-  } finally {
-    lookupBtn.disabled = false;
-  }
-}
-
-lookupBtn.addEventListener('click', () => openOrderLookup(lookupNick.value, lookupOrderCode.value));
-lookupNick.addEventListener('keydown', e => { if (e.key === 'Enter') openOrderLookup(lookupNick.value, lookupOrderCode.value); });
-lookupOrderCode.addEventListener('keydown', e => { if (e.key === 'Enter') openOrderLookup(lookupNick.value, lookupOrderCode.value); });
-
-// 건의사항 (디스코드 알림 연동)
-document.getElementById('sendFeedback').addEventListener('click', async () => {
-  const feedbackMsg = document.getElementById('feedbackMsg');
-  const nick = document.getElementById('feedbackNick').value.trim() || '냥설';
-  const requestedItem = document.getElementById('requestedItem').value.trim();
-  const suggestion = document.getElementById('suggestionText').value.trim();
-  if (!requestedItem && !suggestion) {
-    feedbackMsg.textContent = '추가 희망 상품이나 건의사항 중 하나 이상 입력해 주시기 바랍니다.';
-    return;
-  }
-  await postToScript({ type:'feedback', notifyDiscord:true, nickname:nick, requestedItem, suggestion });
-  document.getElementById('requestedItem').value = '';
-  document.getElementById('suggestionText').value = '';
-  feedbackMsg.textContent = '건의사항이 접수되었습니다. 소중한 의견 감사합니다.';
-});
-
-// 공지 1/2
-const NOTICE_KEY = 'woodland_notice_hide_v2';
-const noticeModal = document.getElementById('noticeModal');
-const noticePages = [document.getElementById('noticePage1'), document.getElementById('noticePage2')];
-let noticeIdx = 0;
-
-function renderNotice() {
-  noticePages.forEach((p, i) => p.classList.toggle('active', i === noticeIdx));
-  document.getElementById('noticeBadge').textContent = `공지 ${noticeIdx + 1} / 2`;
-  document.getElementById('prevNotice').disabled = noticeIdx === 0;
-  document.getElementById('nextNotice').disabled = noticeIdx === 1;
-}
-function closeNotice() {
-  if (document.getElementById('hideNoticeCheck').checked) localStorage.setItem(NOTICE_KEY, '1');
-  noticeModal.classList.remove('show');
-}
-if (localStorage.getItem(NOTICE_KEY) !== '1') { renderNotice(); noticeModal.classList.add('show'); }
-document.getElementById('prevNotice').addEventListener('click', () => { if (noticeIdx > 0) { noticeIdx--; renderNotice(); } });
-document.getElementById('nextNotice').addEventListener('click', () => { if (noticeIdx < 1) { noticeIdx++; renderNotice(); } });
-document.getElementById('closeNoticeX').addEventListener('click', closeNotice);
-document.getElementById('confirmNotice').addEventListener('click', closeNotice);
-
-// 상태 모달 제어
-function closeModal() {
-  stopStatusPolling();
-  document.getElementById('modal').classList.remove('show');
-}
-document.getElementById('close').addEventListener('click', closeModal);
-document.getElementById('modal').addEventListener('click', e => { if (e.target.id === 'modal') closeModal(); });
-document.getElementById('refreshStatus').addEventListener('click', () => { if (activeOrderNick && activeOrderCode) fetchOrderStatus(activeOrderNick, activeOrderCode); });
-
-// 접속 상태
-const presenceText = document.getElementById('presenceText');
-function applyPresence(statusText) {
-  const isOnline = String(statusText).trim() === '접속중';
-  presenceText.className = 'presence-text ' + (isOnline ? 'online' : 'offline');
-  presenceText.lastChild.textContent = isOnline ? '접속중' : '접속종료';
-}
-(async () => {
-  try {
-    const res = await fetch(SCRIPT_URL, { cache:'no-store' });
-    const data = await res.json();
-    if (data && typeof data.status === 'string') applyPresence(data.status);
-  } catch (_) { applyPresence('접속종료'); }
-})();
-
-renderProducts();
-renderCart();
-</script>
-</body>
-</html>
