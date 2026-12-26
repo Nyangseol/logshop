@@ -9,92 +9,337 @@
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;600&display=swap" rel="stylesheet">
 <style>
 :root{--cream:#f8f6ec;--paper:#fffdf6;--sage:#dfe8d5;--green:#647b54;--deep:#40543a;--brown:#80684d;--line:#e5e4d7}
-*{box-sizing:border-box}body{margin:0;background:var(--cream);color:#46513f;font-family:"Noto Sans KR",system-ui,-apple-system,sans-serif;font-size:14.5px;font-weight:400}
+*{box-sizing:border-box}
+body{margin:0;background:var(--cream);color:#46513f;font-family:"Noto Sans KR",system-ui,-apple-system,sans-serif;font-size:14.5px;font-weight:400}
 .page{max-width:940px;margin:auto;padding:24px 18px 60px}
 .hero{position:relative;overflow:hidden;border-radius:28px;background:linear-gradient(135deg,#e5ecd9,#f3efdf);padding:42px 28px 36px;text-align:center;border:1px solid #dce4d2}
 .hero:before,.hero:after{content:"";position:absolute;border-radius:50%;background:#ffffff55}
-.hero:before{width:180px;height:180px;left:-60px;top:-80px}.hero:after{width:230px;height:230px;right:-100px;bottom:-130px}
+.hero:before{width:180px;height:180px;left:-60px;top:-80px}
+.hero:after{width:230px;height:230px;right:-100px;bottom:-130px}
 .eyebrow{letter-spacing:.18em;font-size:11px;color:#7d8c6c;font-weight:500}
 h1{font-family:Georgia,serif;font-weight:400;font-size:clamp(34px,7vw,54px);letter-spacing:-.04em;color:var(--deep);margin:12px 0 8px}
 .subtitle{margin:0;color:#77836d;font-size:14px;font-weight:400}
-.illustration{height:155px;max-width:470px;margin:20px auto 0;display:block}
-.leaf{font-size:20px;color:#7e966a}
 .section-title{font-family:Georgia,serif;font-weight:400;font-size:25px;color:var(--deep);margin:34px 0 15px}
 .products-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
 .product{display:flex;flex-direction:column;background:var(--paper);border:1px solid var(--line);border-radius:24px;padding:18px;box-shadow:0 10px 30px #5964480b;min-width:0}
-.product-art{height:175px;border-radius:18px;background:linear-gradient(145deg,#e8eddf,#f2eadb);display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden;margin-bottom:14px}
-.product-art:before{content:"";position:absolute;width:140px;height:140px;border-radius:50%;background:#ffffff55}
-.product-art img{position:relative;z-index:1;width:142px;height:142px;object-fit:contain;mix-blend-mode:multiply;filter:contrast(1.06)}
+.product-art{height:150px;border-radius:18px;background:linear-gradient(145deg,#e8eddf,#f2eadb);display:flex;align-items:center;justify-content:center;font-size:52px;margin-bottom:14px}
 .tag{font-size:11px;letter-spacing:.12em;color:#8b987b;font-weight:500}
 h2{font-size:21px;font-weight:500;margin:6px 0 8px;color:#46583d}
-.price{font-size:21px;font-weight:500;color:var(--green);letter-spacing:-.03em;line-height:1.35;word-break:keep-all}
+.price{font-size:21px;font-weight:500;color:var(--green);letter-spacing:-.03em;line-height:1.35}
 .price small{display:block;font-size:12px;color:#89907f;font-weight:400;margin-top:3px}
-.rule{height:1px;background:var(--line);margin:18px 0}
-.field-label{font-weight:500;font-size:13px;margin:0 0 9px;display:block}
 .qty{display:grid;grid-template-columns:32px minmax(40px,auto) 32px auto;align-items:center;gap:6px;margin-top:auto;padding-top:16px}
-.qty button{width:32px;height:32px;border:1px solid #d9dfd0;background:#f5f7ef;color:var(--green);border-radius:10px;font-size:17px;font-weight:400;cursor:pointer;display:grid;place-items:center;padding:0;transition:.15s}
-.qty button:hover:not(:disabled){background:#e9efe1;border-color:#c6d1b9}
-.qty button:disabled{opacity:.35;cursor:not-allowed}
+.qty button{width:32px;height:32px;border:1px solid #d9dfd0;background:#f5f7ef;color:var(--green);border-radius:10px;font-size:17px;cursor:pointer;display:grid;place-items:center;padding:0}
 .qty span{font-weight:500;font-size:12.5px;text-align:center;white-space:nowrap}
-.add-btn{height:32px;border:1px solid #d5dcd2;border-radius:999px;background:#ffffff;color:#2f4437;padding:0 12px;font:inherit;font-size:12.5px;font-weight:400;letter-spacing:-.02em;cursor:pointer;white-space:nowrap;line-height:1;display:inline-flex;align-items:center;justify-content:center;gap:4px;box-shadow:none;transition:.15s}
-.add-btn:hover{background:#f4f7f1;border-color:#b8c6b0;color:#25372c}
-.add-btn:active{background:#eaf0e4}
-input[type=text],textarea{width:100%;border:1px solid #dfe2d5;background:#fffef9;border-radius:12px;padding:13px 14px;font:inherit;font-size:14px;font-weight:400;outline:none;color:#46513f}
+.add-btn{height:32px;border:1px solid #d5dcd2;border-radius:999px;background:#fff;color:#2f4437;padding:0 12px;font:inherit;font-size:12.5px;cursor:pointer;white-space:nowrap}
+input[type=text],textarea{width:100%;border:1px solid #dfe2d5;background:#fffef9;border-radius:12px;padding:13px 14px;font:inherit;font-size:14px;outline:none;color:#46513f}
 textarea{min-height:92px;resize:vertical;line-height:1.6}
-input:focus,textarea:focus{border-color:#9bad88;box-shadow:0 0 0 3px #dfe8d566}
-.notice{background:#f1f3e9;border:1px solid #e2e7d8;padding:14px;border-radius:14px;font-size:13px;font-weight:400;line-height:1.65;word-break:keep-all}
-.notice strong{color:#536b47;font-weight:500}
-.check-row{display:flex;align-items:center;gap:8px;margin-top:12px;font-size:13px;font-weight:400;color:#46583d;cursor:pointer;word-break:keep-all}
-.check-row input{width:16px;height:16px;accent-color:var(--green);cursor:pointer;flex:0 0 auto}
+.notice{background:#f1f3e9;border:1px solid #e2e7d8;padding:14px;border-radius:14px;font-size:13px;line-height:1.65}
+.check-row{display:flex;align-items:center;gap:8px;margin-top:12px;font-size:13px;color:#46583d;cursor:pointer}
 .total{display:flex;justify-content:space-between;align-items:center;font-size:14px;font-weight:500}
 .total b{font-size:24px;font-weight:500;color:var(--green)}
-.submit{margin-top:14px;width:100%;border:0;border-radius:14px;background:var(--green);color:white;padding:15px;font:inherit;font-weight:500;cursor:pointer;transition:.2s}
-.submit:hover{background:var(--deep)}.submit:disabled{opacity:.4;cursor:not-allowed}
+.submit{margin-top:14px;width:100%;border:0;border-radius:14px;background:var(--green);color:#fff;padding:15px;font:inherit;font-weight:500;cursor:pointer}
+.submit:hover{background:var(--deep)}
 .submit.secondary{margin-top:12px;background:#798d69}
-.submit.secondary:hover{background:#5c704d}
 .submit.ghost-btn{background:#e7ece0;color:var(--deep)}
-.hint{font-size:11px;font-weight:400;color:#939888;margin:10px 0 0;text-align:center}
 .feedback-card{background:var(--paper);border:1px solid var(--line);border-radius:24px;padding:22px;box-shadow:0 10px 30px #5964480b}
-.feedback-msg{margin-top:12px;font-size:13px;color:#536b47;font-weight:500;min-height:18px;word-break:keep-all}
+.feedback-msg{margin-top:12px;font-size:13px;color:#536b47;font-weight:500;min-height:18px}
 .cart-items,.lookup-list{display:grid;gap:8px;margin-bottom:14px}
-.cart-item,.lookup-item{display:flex;justify-content:space-between;align-items:center;gap:10px;background:#f7f8f1;border:1px solid #e2e7d8;border-radius:12px;padding:11px 13px;font-size:13px;font-weight:400;word-break:keep-all}
+.cart-item,.lookup-item{display:flex;justify-content:space-between;align-items:center;gap:10px;background:#f7f8f1;border:1px solid #e2e7d8;border-radius:12px;padding:11px 13px;font-size:13px}
 .cart-actions{display:flex;gap:10px;margin-top:14px}
 .cart-actions .submit{margin-top:0;flex:1}
-.remove-btn{border:1px solid #d7dcd0;background:#fffdf6;color:#46583d;border-radius:9px;padding:6px 10px;font-size:12px;font-weight:500;cursor:pointer;white-space:nowrap}
+.remove-btn{border:1px solid #d7dcd0;background:#fffdf6;color:#46583d;border-radius:9px;padding:6px 10px;font-size:12px;cursor:pointer}
 .lookup-grid{display:grid;grid-template-columns:1fr 205px auto;gap:10px;align-items:center}
 .lookup-btn{width:auto;margin-top:0;padding:13px 20px;white-space:nowrap}
-footer{text-align:center;color:#9a9e8e;font-size:11px;font-weight:400;margin-top:32px;letter-spacing:.04em}
-.modal{display:none;position:fixed;inset:0;background:#26332377;align-items:center;justify-content:center;padding:20px;z-index:30}
-.modal.show{display:flex}
-.dialog{background:#fffdf6;border-radius:24px;padding:24px;max-width:460px;width:100%;max-height:90vh;overflow:auto;box-shadow:0 20px 70px #0002}
-.dialog h3{margin:0 0 10px;color:var(--deep);font-size:20px;font-weight:500;letter-spacing:-.02em}
-.dialog p{font-size:13.5px;font-weight:400;line-height:1.62;color:#555e4f;word-break:keep-all;margin:0 0 10px}
-.dialog-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
-.badge{font-size:12px;font-weight:500;padding:6px 12px;border-radius:999px;background:#e7ece0;color:var(--deep)}
-.notice-page{display:none;min-height:auto}.notice-page.active{display:block}
-.dialog-actions{display:flex;gap:10px;margin-top:12px;flex-wrap:wrap}
-.dialog button{border:0;border-radius:14px;background:var(--green);color:white;padding:12px 14px;font-weight:500;cursor:pointer;flex:1 1 0;font-size:13.5px;white-space:nowrap}
-.dialog button.ghost{background:#e7ece0;color:var(--deep)}
-.dialog button.close-x{flex:0 0 40px !important;width:40px !important;height:40px !important;padding:0 !important;border-radius:999px !important;display:grid;place-items:center}
-.dialog button:disabled{opacity:.42;cursor:not-allowed}
-@media(max-width:780px){.products-grid{grid-template-columns:1fr}}
-@media(max-width:650px){.page{padding:14px 12px 40px}.hero{padding:32px 18px 25px}.feedback-card{padding:16px}.lookup-grid{grid-template-columns:1fr;align-items:stretch}.lookup-btn{width:100%}.cart-actions{flex-direction:column}}
-
-.owner-status{position:relative;z-index:1;display:flex;align-items:center;gap:11px;width:max-content;max-width:100%;margin:22px auto 0;padding:9px 16px 9px 12px;background:#fffdf0b8;border:1px solid #dce4d2;border-radius:18px;text-align:left}
-.owner-avatar{width:46px;height:46px;object-fit:cover;image-rendering:pixelated;border-radius:13px;border:2px solid #fff;box-shadow:0 2px 7px #52634420}
-.owner-meta{display:flex;flex-direction:column;gap:4px;min-width:75px}
-.owner-meta strong{font-size:13px;font-weight:500;color:#46583d}
-.presence-text{font-size:11px;font-weight:400;display:flex;align-items:center;gap:5px;color:#8b8e82}
+footer{text-align:center;color:#9a9e8e;font-size:11px;margin-top:32px;letter-spacing:.04em}
+.owner-status{position:relative;z-index:1;display:flex;align-items:center;gap:11px;width:max-content;max-width:100%;margin:22px auto 0;padding:9px 16px 9px 12px;background:#fffdf0b8;border:1px solid #dce4d2;border-radius:18px}
+.presence-text{font-size:11px;display:flex;align-items:center;gap:5px;color:#8b8e82}
 .presence-text i{width:7px;height:7px;border-radius:50%;background:#a2a69a;display:inline-block}
-.presence-text.online{color:#547b48}.presence-text.online i{background:#6eaa5c;box-shadow:0 0 0 3px #6eaa5c22}
-
+.presence-text.online{color:#547b48}
+.presence-text.online i{background:#6eaa5c}
 .order-result{display:none;margin-top:16px;padding:16px;border:1px solid #e2e7d8;background:#f7f8f1;border-radius:16px}
 .order-result.show{display:block}
-.result-head{display:flex;align-items:center;gap:10px;margin-bottom:12px}
-.result-icon{width:38px;height:38px;display:grid;place-items:center;border-radius:13px;background:#e5eddc;font-size:19px}
-.result-head strong{display:block;color:#46583d;font-size:14px;font-weight:500}
-.result-head small{display:block;color:#8b9381;font-size:11.5px;font-weight:400;margin-top:3px}
 .status-list{display:grid;gap:9px;margin:14px 0}
-.status-item{display:flex;align-items:flex-start;gap:10px;font-size:12.5px;font-weight:400;color:#899080}
+.status-item{display:flex;align-items:flex-start;gap:10px;font-size:12.5px;color:#899080}
 .status-mark{width:20px;height:20px;flex:0 0 20px;border-radius:50%;display:grid;place-items:center;background:#e5e8df;color:#8a9380;font-size:11px;font-weight:500}
-.status-item.done .status-mark,.status-item.active .status-mark{background:#6f8
+.status-item.done .status-mark,.status-item.active .status-mark{background:#6f8b5b;color:#fff}
+.status-item.active{color:#40543a;font-weight:500}
+@media(max-width:780px){.products-grid{grid-template-columns:1fr}}
+@media(max-width:650px){.lookup-grid{grid-template-columns:1fr}.lookup-btn{width:100%}.cart-actions{flex-direction:column}}
+</style>
+</head>
+<body>
+<div class="page">
+  <header class="hero">
+    <div class="eyebrow">WOODLAND LOG SHOP</div>
+    <h1>작은 숲속 원목 상점</h1>
+    <p class="subtitle">정성껏 다듬은 원목 상자를 담아보세요</p>
+    <div class="owner-status">
+      <div>
+        <strong style="display:block;font-size:13px;color:#46583d">상점 주인</strong>
+        <div class="presence-text" id="presenceBadge"><i></i><span id="presenceText">확인 중...</span></div>
+      </div>
+    </div>
+  </header>
+
+  <h2 class="section-title">상품</h2>
+  <section class="products-grid" id="productsGrid"></section>
+
+  <h2 class="section-title">장바구니 &amp; 주문</h2>
+  <section class="feedback-card">
+    <div class="cart-items" id="cartItems"></div>
+    <div style="display:grid;gap:10px;margin-bottom:14px">
+      <input type="text" id="nicknameInput" placeholder="닉네임 입력 (예: 냥설)">
+      <div class="notice"><strong>안내:</strong> 주문 접수 시 시트에 기록되고 디스코드 알림이 전송됩니다.</div>
+      <label class="check-row"><input type="checkbox" id="agreeCheck"> 주문 안내 및 거래 규칙에 동의합니다.</label>
+    </div>
+    <div class="total"><span>총 결제 예정 금액</span><b id="totalPrice">0G</b></div>
+    <div class="cart-actions">
+      <button type="button" class="submit ghost-btn" id="clearCartBtn">장바구니 비우기</button>
+      <button type="button" class="submit" id="submitOrderBtn">주문 접수하기</button>
+    </div>
+    <div class="feedback-msg" id="orderMsg"></div>
+  </section>
+
+  <h2 class="section-title">주문 조회</h2>
+  <section class="feedback-card">
+    <div class="lookup-grid">
+      <input type="text" id="lookupName" placeholder="닉네임">
+      <input type="text" id="lookupCode" placeholder="주문번호 (예: 1963)">
+      <button type="button" class="submit lookup-btn" id="lookupBtn">조회</button>
+    </div>
+    <div class="order-result" id="lookupResult">
+      <div id="lookupSummary"></div>
+      <div class="status-list" id="statusList"></div>
+      <div class="lookup-list" id="lookupList"></div>
+    </div>
+  </section>
+
+  <h2 class="section-title">건의사항</h2>
+  <section class="feedback-card">
+    <div style="display:grid;gap:10px">
+      <input type="text" id="fbNick" placeholder="닉네임 (기본: 냥설)">
+      <input type="text" id="fbItem" placeholder="추가 희망 상품">
+      <textarea id="fbText" placeholder="건의할 내용을 적어주세요"></textarea>
+    </div>
+    <button type="button" class="submit secondary" id="fbSubmitBtn">건의 보내기</button>
+    <div class="feedback-msg" id="fbMsg"></div>
+  </section>
+
+  <footer>작은 숲속 원목 상점</footer>
+</div>
+
+<script>
+const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbw8iAQB0JeNLh_1t5Z86mtZamLhDzkEHpcbZGTLx_k1kvuF7N0cjgIMpAYhYBpdV8U/exec';
+
+const PRODUCTS = [
+  { id: 'charcoal-log', tag: 'BEST', name: '숯용 원목', unitPrice: 32000, unitLabel: '1상자', emoji: '🪵' },
+  { id: 'oak-bundle', tag: 'WOOD', name: '참나무 묶음', unitPrice: 28000, unitLabel: '1상자', emoji: '🌲' },
+  { id: 'pine-box', tag: 'NEW', name: '소나무 상자', unitPrice: 24000, unitLabel: '1상자', emoji: '📦' }
+];
+
+const STEPS = ['주문 접수', '주문 확인', '상자 준비', '전달 대기', '거래 완료'];
+const state = {
+  qty: Object.fromEntries(PRODUCTS.map(p => [p.id, 1])),
+  cart: []
+};
+
+function formatGold(n) {
+  return Number(n || 0).toLocaleString('ko-KR') + 'G';
+}
+
+function renderProducts() {
+  const grid = document.getElementById('productsGrid');
+  grid.innerHTML = PRODUCTS.map(p => `
+    <article class="product">
+      <div class="product-art">${p.emoji}</div>
+      <div class="tag">${p.tag}</div>
+      <h2>${p.name}</h2>
+      <div class="price">${formatGold(p.unitPrice)}<small>${p.unitLabel} 기준</small></div>
+      <div class="qty">
+        <button type="button" data-dec="${p.id}">-</button>
+        <span id="qty-${p.id}">${state.qty[p.id]}상자</span>
+        <button type="button" data-inc="${p.id}">+</button>
+        <button type="button" class="add-btn" data-add="${p.id}">담기</button>
+      </div>
+    </article>
+  `).join('');
+
+  grid.querySelectorAll('[data-dec]').forEach(btn => {
+    btn.onclick = () => {
+      const id = btn.dataset.dec;
+      state.qty[id] = Math.max(1, state.qty[id] - 1);
+      document.getElementById('qty-' + id).textContent = state.qty[id] + '상자';
+    };
+  });
+  grid.querySelectorAll('[data-inc]').forEach(btn => {
+    btn.onclick = () => {
+      const id = btn.dataset.inc;
+      state.qty[id] += 1;
+      document.getElementById('qty-' + id).textContent = state.qty[id] + '상자';
+    };
+  });
+  grid.querySelectorAll('[data-add]').forEach(btn => {
+    btn.onclick = () => {
+      const p = PRODUCTS.find(x => x.id === btn.dataset.add);
+      const q = state.qty[p.id];
+      const existing = state.cart.find(item => item.id === p.id);
+      if (existing) existing.quantity += q;
+      else state.cart.push({ id: p.id, name: p.name, unitPrice: p.unitPrice, quantity: q });
+      renderCart();
+    };
+  });
+}
+
+function renderCart() {
+  const box = document.getElementById('cartItems');
+  if (!state.cart.length) {
+    box.innerHTML = '<div class="cart-item"><span>장바구니가 비어 있어요. 상품에서 담아주세요.</span></div>';
+  } else {
+    box.innerHTML = state.cart.map((item, idx) => `
+      <div class="cart-item">
+        <span><strong>${item.name}</strong> · ${item.quantity}상자 (${formatGold(item.unitPrice * item.quantity)})</span>
+        <button type="button" class="remove-btn" data-rm="${idx}">삭제</button>
+      </div>
+    `).join('');
+    box.querySelectorAll('[data-rm]').forEach(btn => {
+      btn.onclick = () => {
+        state.cart.splice(Number(btn.dataset.rm), 1);
+        renderCart();
+      };
+    });
+  }
+  const total = state.cart.reduce((s, i) => s + i.unitPrice * i.quantity, 0);
+  document.getElementById('totalPrice').textContent = formatGold(total);
+}
+
+async function postToScript(payload) {
+  if (!SCRIPT_URL || SCRIPT_URL.startsWith('여기에_')) {
+    throw new Error('SCRIPT_URL이 설정되지 않았습니다.');
+  }
+  await fetch(SCRIPT_URL, {
+    method: 'POST',
+    mode: 'no-cors',
+    headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+    body: JSON.stringify(payload)
+  });
+}
+
+async function loadPresence() {
+  const badge = document.getElementById('presenceBadge');
+  const text = document.getElementById('presenceText');
+  if (!SCRIPT_URL || SCRIPT_URL.startsWith('여기에_')) {
+    text.textContent = '연결 대기';
+    return;
+  }
+  try {
+    const res = await fetch(SCRIPT_URL);
+    const data = await res.json();
+    const status = data.status || '접속종료';
+    text.textContent = status;
+    badge.classList.toggle('online', status.includes('접속중') || status.includes('온라인'));
+  } catch (_) {
+    text.textContent = '상태 확인 불가';
+  }
+}
+
+document.getElementById('clearCartBtn').onclick = () => {
+  state.cart = [];
+  renderCart();
+};
+
+document.getElementById('submitOrderBtn').onclick = async () => {
+  const msg = document.getElementById('orderMsg');
+  const nickname = document.getElementById('nicknameInput').value.trim();
+  const agreed = document.getElementById('agreeCheck').checked;
+  if (!state.cart.length) return (msg.textContent = '장바구니에 상품을 먼저 담아주세요.');
+  if (!nickname) return (msg.textContent = '닉네임을 입력해주세요.');
+  if (!agreed) return (msg.textContent = '주문 안내에 동의해주세요.');
+
+  const first = state.cart[0];
+  const totalQty = state.cart.reduce((s, i) => s + i.quantity, 0);
+  const totalPrice = state.cart.reduce((s, i) => s + i.unitPrice * i.quantity, 0);
+  const orderCode = String(Math.floor(1000 + Math.random() * 9000));
+
+  msg.textContent = '주문 전송 중...';
+  try {
+    await postToScript({
+      type: 'order',
+      orderCode,
+      nickname,
+      itemName: state.cart.length > 1 ? `${first.name} 외 ${state.cart.length - 1}건` : first.name,
+      quantity: totalQty,
+      unitPrice: first.unitPrice,
+      totalPrice,
+      notifyDiscord: true
+    });
+    state.cart = [];
+    renderCart();
+    msg.textContent = `주문 접수 완료! 주문번호: ${orderCode}`;
+  } catch (err) {
+    msg.textContent = '전송 실패: ' + err.message;
+  }
+};
+
+document.getElementById('lookupBtn').onclick = async () => {
+  const name = encodeURIComponent(document.getElementById('lookupName').value.trim());
+  const orderId = encodeURIComponent(document.getElementById('lookupCode').value.trim());
+  const resultBox = document.getElementById('lookupResult');
+  const summary = document.getElementById('lookupSummary');
+  const statusList = document.getElementById('statusList');
+  const list = document.getElementById('lookupList');
+
+  resultBox.classList.add('show');
+  summary.textContent = '조회 중...';
+  statusList.innerHTML = '';
+  list.innerHTML = '';
+
+  try {
+    const res = await fetch(`${SCRIPT_URL}?mode=lookup&name=${name}&orderId=${orderId}`);
+    const data = await res.json();
+    const orders = data.orders || [];
+    if (!orders.length) {
+      summary.textContent = '진행 중인 주문을 찾지 못했어요.';
+      return;
+    }
+    const curStep = Number(data.step || 1);
+    summary.innerHTML = `<strong>현재 상태: ${data.status || '주문 접수'}</strong>`;
+    statusList.innerHTML = STEPS.map((label, idx) => {
+      const stepNum = idx + 1;
+      const cls = stepNum < curStep ? 'done' : stepNum === curStep ? 'active' : '';
+      return `<div class="status-item ${cls}"><span class="status-mark">${stepNum}</span><span>${label}</span></div>`;
+    }).join('');
+    list.innerHTML = orders.map(o => `
+      <div class="lookup-item">
+        <span>#${o.orderId} · ${o.nickname} · ${o.quantity}상자</span>
+        <strong>${formatGold(o.totalPrice)}</strong>
+      </div>
+    `).join('');
+  } catch (_) {
+    summary.textContent = '조회에 실패했어요.';
+  }
+};
+
+document.getElementById('fbSubmitBtn').onclick = async () => {
+  const msg = document.getElementById('fbMsg');
+  const nickname = document.getElementById('fbNick').value.trim() || '냥설';
+  const requestedItem = document.getElementById('fbItem').value.trim();
+  const suggestion = document.getElementById('fbText').value.trim();
+  if (!suggestion) return (msg.textContent = '건의 내용을 입력해주세요.');
+
+  msg.textContent = '전송 중...';
+  try {
+    await postToScript({ type: 'feedback', nickname, requestedItem, suggestion, notifyDiscord: true });
+    document.getElementById('fbItem').value = '';
+    document.getElementById('fbText').value = '';
+    msg.textContent = '건의사항이 전송되었어요!';
+  } catch (err) {
+    msg.textContent = '전송 실패: ' + err.message;
+  }
+};
+
+renderProducts();
+renderCart();
+loadPresence();
+</script>
+</body>
+</html>
