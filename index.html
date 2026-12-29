@@ -63,21 +63,21 @@ footer{text-align:center;color:#b18b96;font-size:11px;margin-top:28px}
 <script>
 const SCRIPT_URL='https://script.google.com/macros/s/AKfycbw8iAQB0JeNLh_1t5Z86mtZamLhDzkEHpcbZGTLx_k1kvuF7N0cjgIMpAYhYBpdV8U/exec';
 const PRODUCTS=[
-{id:'cherry_log',name:'벚나무 원목',price:120000,img:'./cherry_log.png'},
-{id:'pale_log',name:'창백나무 원목',price:60000,img:'./pale_oak_log.png'},
-{id:'mangrove_log',name:'맹그로브 원목',price:350000,img:'./cherry_log.png'},
-{id:'apple',name:'사과',price:65000,img:'./images.png'},
-{id:'dark_oak_leaves',name:'짙은 참나무 잎',price:65000,img:'./images.png'},
-{id:'oak_leaves',name:'참나무 잎',price:65000,img:'./images.png'},
-{id:'spruce_leaves',name:'가문비나무 잎',price:65000,img:'./images.png'},
-{id:'cherry_leaves',name:'벚나무 잎',price:65000,img:'./cherry_log.png'}
+{id:'cherry_log',name:'벚나무 원목',price:120000,icon:'🪵'},
+{id:'pale_log',name:'창백나무 원목',price:60000,icon:'🪵'},
+{id:'mangrove_log',name:'맹그로브 원목',price:350000,icon:'🪵'},
+{id:'apple',name:'사과',price:65000,icon:'🍎'},
+{id:'dark_oak_leaves',name:'짙은 참나무 잎',price:65000,icon:'🍃'},
+{id:'oak_leaves',name:'참나무 잎',price:65000,icon:'🌿'},
+{id:'spruce_leaves',name:'가문비나무 잎',price:65000,icon:'🌲'},
+{id:'cherry_leaves',name:'벚나무 잎',price:65000,icon:'🌸'}
 ];
 const cart=new Map();
 const drafts=Object.fromEntries(PRODUCTS.map(p=>[p.id,1]));
 const $=id=>document.getElementById(id);
 const won=n=>Number(n).toLocaleString('ko-KR')+'G';
 function safe(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
-function renderProducts(){$('products').innerHTML=PRODUCTS.map(p=>'<article class="product"><div class="product-art"><img src="'+p.img+'" alt="'+safe(p.name)+'"></div><div class="tag">CHERRY MARKET / ITEM</div><h2>'+safe(p.name)+'</h2><div class="price">'+won(p.price)+'<small>상자당 가격</small></div><div class="qty"><button data-dec="'+p.id+'">−</button><span id="q-'+p.id+'">'+drafts[p.id]+'상자</span><button data-inc="'+p.id+'">+</button><button class="add-btn" data-add="'+p.id+'">담기</button></div></article>').join('');}
+function renderProducts(){$('products').innerHTML=PRODUCTS.map(p=>'<article class="product"><div class="product-art" style="font-size:62px">'+p.icon+'</div><div class="tag">CHERRY MARKET / ITEM</div><h2>'+safe(p.name)+'</h2><div class="price">'+won(p.price)+'<small>상자당 가격</small></div><div class="qty"><button data-dec="'+p.id+'">−</button><span id="q-'+p.id+'">'+drafts[p.id]+'상자</span><button data-inc="'+p.id+'">+</button><button class="add-btn" data-add="'+p.id+'">담기</button></div></article>').join('');}
 function renderCart(){let sum=0;const items=[...cart.entries()];$('cart').innerHTML=items.length?items.map(([id,q])=>{const p=PRODUCTS.find(x=>x.id===id),line=p.price*q;sum+=line;return '<div class="cart-item"><span><b>'+safe(p.name)+'</b> · '+q+'상자 · '+won(line)+'</span><button class="remove" data-remove="'+id+'">삭제</button></div>';}).join(''):'<div class="notice">장바구니가 비어 있어요.</div>';$('total').textContent=won(sum);$('submit').disabled=!items.length||!$('nickname').value.trim();}
 $('products').addEventListener('click',e=>{const d=e.target.dataset;if(d.add){cart.set(d.add,Math.min(99,(cart.get(d.add)||0)+drafts[d.add]));renderCart();}if(d.inc||d.dec){const id=d.inc||d.dec;drafts[id]=d.inc?Math.min(99,drafts[id]+1):Math.max(1,drafts[id]-1);$('q-'+id).textContent=drafts[id]+'상자';}});
 $('cart').addEventListener('click',e=>{if(e.target.dataset.remove){cart.delete(e.target.dataset.remove);renderCart();}});
