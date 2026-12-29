@@ -60,6 +60,7 @@ footer{text-align:center;color:#b18b96;font-size:11px;margin-top:28px}
 <div class="total" style="margin-top:14px"><span>총 주문 금액</span><b id="total">0G</b></div>
 <button class="btn" id="submit" disabled>주문하기</button><button class="btn light" id="clear" type="button">장바구니 비우기</button>
 <p style="font-size:11px;color:#a18b90;text-align:center">한 번에 여러 상품을 함께 주문할 수 있습니다.</p></section>
+<h2 class="section-title" id="lookupSection">🔎 주문 현황 조회</h2><section class="panel"><div class="lookup"><input id="lookupNick" maxlength="32" placeholder="마인크래프트 닉네임"><input id="lookupPin" type="password" inputmode="numeric" maxlength="4" placeholder="비밀번호 4자리"><button class="btn" id="lookup" type="button" style="margin:0">조회하기</button></div><div id="lookupMsg" class="msg"></div><div id="lookupResult"></div></section>
 <h2 class="section-title">💌 건의사항</h2><section class="panel"><label for="feedbackNick">닉네임 (선택)</label><input id="feedbackNick" maxlength="32" placeholder="닉네임"><label for="feedbackText">건의사항</label><textarea id="feedbackText" maxlength="300" placeholder="상점에 바라는 점을 적어 주세요."></textarea><button class="btn secondary" id="feedback">건의사항 보내기</button><div id="feedbackMsg" class="msg"></div></section>
 <footer>✧ 냥설 마켓 · 벚꽃이 머무는 작은 숲속 상점 ✧</footer></main>
 <div class="modal" id="modal"><div class="dialog"><h2 id="modalTitle">주문이 접수되었습니다!</h2><div id="modalText"></div><button class="btn" id="modalClose">확인</button></div></div>
