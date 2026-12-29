@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 260 260" shape-rendering="crispEdges">
+<ellipse cx="132" cy="238" rx="93" ry="12" fill="#1c0b12" opacity=".35"/>
+<!-- ears --> <path d="M35 24H82V44H101V89H78V111H48V91H29V51H17V31H35Z" fill="#b77a50" stroke="#5a352e" stroke-width="7"/><path d="M179 24H226V31H244V51H232V91H213V111H183V89H161V44H179Z" fill="#b77a50" stroke="#5a352e" stroke-width="7"/><path d="M36 44H62V79H45V62H36Z M198 44H224V62H215V79H198Z" fill="#f1b6a8"/>
+<!-- head --> <path d="M66 33H194V48H211V69H224V151H208V177H190V193H70V177H52V151H36V69H49V48H66Z" fill="#f4d7b5" stroke="#5a352e" stroke-width="8"/>
+<path d="M76 52H184V69H201V145H184V163H76V145H59V69H76Z" fill="#e9c49c"/>
+<!-- hair fringe --> <path d="M64 47H194V64H173V81H148V67H124V83H98V67H78V81H61V64Z" fill="#c7b5b0"/>
+<path d="M82 101H99V119H82Z M161 101H178V119H161Z" fill="#35242a"/>
+<path d="M110 137H151V153H136V162H124V153H110Z" fill="#d88f91"/>
+<!-- body hoodie --> <path d="M56 186H204V204H224V245H36V204H56Z" fill="#8c5260" stroke="#5a352e" stroke-width="8"/><path d="M100 186H160V206H100Z" fill="#f3d8bd"/><path d="M118 204H140V227H118Z" fill="#f4d7b5"/><path d="M91 224H169V240H91Z" fill="#6b3c49"/>
+<!-- dog collar tag --> <path d="M111 196H149V207H111Z" fill="#d8b16e"/><path d="M122 208H138V225H122Z" fill="#f6e4a7"/>
+</svg>
