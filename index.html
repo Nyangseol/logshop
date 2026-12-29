@@ -2,11 +2,12 @@
 <html lang="ko">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>벚꽃 숲속 상점</title>
+<title>냥설 마켓</title>
 <style>
 :root{--pink:#f2b8c8;--rose:#b75d78;--deep:#573b46;--cream:#fff8f4;--wood:#9a704f;--line:#efd9df;--green:#71815e}
-*{box-sizing:border-box}body{margin:0;background:#fff8f5;color:var(--deep);font-family:system-ui,-apple-system,"Noto Sans KR",sans-serif;font-size:14px}
-.page{max-width:980px;margin:auto;padding:22px 16px 60px}
+*{box-sizing:border-box}body{margin:0;background:#fbf5f8;color:var(--deep);font-family:system-ui,-apple-system,"Noto Sans KR",sans-serif;font-size:14px;transition:background .2s,color .2s}
+.topbar{height:76px;background:#fffdfd;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 max(20px,calc((100% - 980px)/2));position:sticky;top:0;z-index:5}.brand{display:flex;align-items:center;gap:10px;font-size:24px;font-weight:950;color:#704653}.brand img{width:48px;height:48px;image-rendering:pixelated;border-radius:12px}.nav{display:flex;gap:9px}.nav button,.nav a{border:1px solid var(--line);border-radius:12px;padding:10px 15px;background:#fff9fb;color:#6b4b58;font:inherit;font-weight:750;text-decoration:none;cursor:pointer}.seller{display:flex;align-items:center;gap:14px;background:#fffdfd;border:1px solid var(--line);border-radius:16px;padding:14px 18px;margin:14px 0 18px;box-shadow:0 4px 18px #7046530c}.seller img{width:64px;height:64px;border-radius:14px;image-rendering:pixelated;border:2px solid #f0cbd6}.seller-name{font-size:16px;font-weight:900}.online{display:inline-flex;align-items:center;gap:7px;margin-top:5px;color:#498b5a;font-size:12px;font-weight:800}.online-dot{width:9px;height:9px;border-radius:50%;background:#48bd70;box-shadow:0 0 0 4px #48bd7024}.hero{background:linear-gradient(120deg,#f8c8d8,#ffe7ef 35%,#f9e6d6 70%,#d9e7dc);border:0;border-radius:18px;box-shadow:0 8px 24px #8d5a6c1a;min-height:220px;display:grid;place-content:center}.hero h1{font-size:clamp(34px,7vw,54px);color:#603a4b;text-shadow:3px 3px #fff1f5}.hero-art{font-size:34px}.sign{background:#8c634e;border-color:#694734}
+.page{max-width:980px;margin:auto;padding:16px 16px 60px}
 .hero{position:relative;overflow:hidden;text-align:center;padding:30px 20px 26px;background:linear-gradient(145deg,#ffe8ef,#fff5e9);border:3px solid #e8c1ca;box-shadow:inset 0 0 0 5px #fff9f3;border-radius:8px}
 .pixel{font-family:monospace;letter-spacing:.16em;font-weight:800;color:#a86d7e;font-size:11px}
 h1{font-size:clamp(32px,7vw,52px);margin:10px 0;color:#874c61;text-shadow:3px 3px #f7d1da;letter-spacing:-.06em}
@@ -42,11 +43,9 @@ footer{text-align:center;color:#b18b96;font-size:11px;margin-top:28px}
 .modal{display:none;position:fixed;inset:0;background:#35232c99;z-index:10;align-items:center;justify-content:center;padding:18px}.modal.show{display:flex}
 .dialog{width:min(440px,100%);background:#fffaf7;border:3px solid #d9a6b4;border-radius:8px;padding:22px;box-shadow:6px 6px 0 #573b46}
 @media(max-width:720px){.products-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:520px){.products-grid{grid-template-columns:1fr 1fr;gap:9px}.product{padding:10px}.product-art{height:110px}.product-art img{width:95px;height:95px}.price{font-size:17px}.lookup,.grid2{grid-template-columns:1fr}.page{padding:12px}.hero{padding:25px 12px}}
+@media(max-width:520px){.topbar{height:auto;padding:10px 12px;gap:8px}.brand{font-size:18px}.brand img{width:38px;height:38px}.nav{gap:5px}.nav button,.nav a{padding:8px;font-size:11px}.seller{padding:10px}.seller img{width:52px;height:52px}.products-grid{grid-template-columns:1fr 1fr;gap:9px}.product{padding:10px}.product-art{height:110px}.product-art img{width:95px;height:95px}.price{font-size:17px}.lookup,.grid2{grid-template-columns:1fr}.page{padding:12px}.hero{padding:25px 12px}}
 </style></head>
-<body><main class="page">
-<header class="hero"><div class="pixel">CHERRY BLOSSOM MARKET</div><h1>벚꽃 숲속 상점</h1><p class="subtitle">분홍빛 벚꽃이 피어나는 작은 마인크래프트 상점</p><div class="hero-art">🌸 🌳 🌸</div><div class="sign">숲속 원목 상점</div></header>
-<h2 class="section-title">🌸 판매 상품</h2><section id="products" class="products-grid"></section>
+<body><div class="topbar"><div class="brand"><img src="./assets/nyangseol_avatar.svg" alt="냥설 캐릭터">냥설 마켓</div><nav class="nav"><a href="#lookupSection">주문 조회</a><button id="themeToggle" type="button">☾ 다크 모드</button></nav></div><main class="page"><header class="hero"><div class="pixel">NYANGSEOL MARKET</div><h1>냥설 마켓</h1><p class="subtitle">벚꽃이 피어나는 마인크래프트 숲속 상점</p><div class="hero-art">🌸　🌳　🌸</div><div class="sign">냥설의 작은 숲속 상점</div></header><section class="seller"><img src="./assets/nyangseol_avatar.svg" alt="판매자 냥설"><div><div class="seller-name">판매자 냥설</div><div class="online"><span class="online-dot" id="onlineDot"></span><span id="onlineText">접속중</span></div><div style="font-size:11px;color:#9b8790;margin-top:4px">상점 문의 및 주문을 확인하고 있어요.</div></div></section><h2 class="section-title">🌸 판매 상품</h2><section id="products" class="products-grid"></section>
 <h2 class="section-title">🧺 장바구니 · 주문하기</h2><section class="panel">
 <div id="cart" class="cart-items"><div class="notice">장바구니가 비어 있어요.</div></div>
 <label for="nickname">마인크래프트 닉네임</label><input id="nickname" maxlength="32" placeholder="닉네임을 정확하게 입력해 주세요">
@@ -56,9 +55,9 @@ footer{text-align:center;color:#b18b96;font-size:11px;margin-top:28px}
 <div class="total" style="margin-top:14px"><span>총 주문 금액</span><b id="total">0G</b></div>
 <button class="btn" id="submit" disabled>주문하기</button><button class="btn light" id="clear" type="button">장바구니 비우기</button>
 <p style="font-size:11px;color:#a18b90;text-align:center">한 번에 여러 상품을 함께 주문할 수 있습니다.</p></section>
-<h2 class="section-title">🔎 주문 현황 조회</h2><section class="panel"><div class="notice">주문 시 입력한 마인크래프트 닉네임과 4자리 비밀번호로 진행 상태를 확인할 수 있어요.</div><div class="lookup" style="margin-top:12px"><input id="lookupNick" placeholder="마인크래프트 닉네임"><input id="lookupPin" type="password" inputmode="numeric" maxlength="4" placeholder="비밀번호 4자리"><button class="btn" id="lookup" style="margin:0">조회</button></div><div id="lookupMsg" class="msg"></div><div id="lookupResult"></div></section>
+<h2 class="section-title" id="lookupSection">🔎 주문 현황 조회</h2><section class="panel"><div class="notice">주문 시 입력한 마인크래프트 닉네임과 4자리 비밀번호로 진행 상태를 확인할 수 있어요.</div><div class="lookup" style="margin-top:12px"><input id="lookupNick" placeholder="마인크래프트 닉네임"><input id="lookupPin" type="password" inputmode="numeric" maxlength="4" placeholder="비밀번호 4자리"><button class="btn" id="lookup" style="margin:0">조회</button></div><div id="lookupMsg" class="msg"></div><div id="lookupResult"></div></section>
 <h2 class="section-title">💌 건의사항</h2><section class="panel"><label for="feedbackNick">닉네임 (선택)</label><input id="feedbackNick" maxlength="32" placeholder="닉네임"><label for="feedbackText">건의사항</label><textarea id="feedbackText" maxlength="300" placeholder="상점에 바라는 점을 적어 주세요."></textarea><button class="btn secondary" id="feedback">건의사항 보내기</button><div id="feedbackMsg" class="msg"></div></section>
-<footer>✧ 벚꽃이 머무는 작은 숲속 상점 ✧</footer></main>
+<footer>✧ 냥설 마켓 · 벚꽃이 머무는 작은 숲속 상점 ✧</footer></main>
 <div class="modal" id="modal"><div class="dialog"><h2 id="modalTitle">주문이 접수되었습니다!</h2><div id="modalText"></div><button class="btn" id="modalClose">확인</button></div></div>
 <script>
 const SCRIPT_URL='https://script.google.com/macros/s/AKfycbw8iAQB0JeNLh_1t5Z86mtZamLhDzkEHpcbZGTLx_k1kvuF7N0cjgIMpAYhYBpdV8U/exec';
@@ -89,4 +88,7 @@ $('modalClose').onclick=()=>$('modal').classList.remove('show');
 $('lookup').onclick=async()=>{const nickname=$('lookupNick').value.trim(),pin=$('lookupPin').value;if(!nickname||!/^\d{4}$/.test(pin)){ $('lookupMsg').textContent='닉네임과 숫자 4자리 비밀번호를 입력해 주세요.';return;} $('lookupMsg').textContent='조회 중…';$('lookupResult').innerHTML='';try{const r=await fetch(SCRIPT_URL+'?mode=lookup&name='+encodeURIComponent(nickname)+'&pin='+encodeURIComponent(pin),{cache:'no-store'});const d=await r.json();if(!d.ok||!d.orders.length){$('lookupMsg').textContent='일치하는 진행 중 주문이 없습니다.';return;}$('lookupMsg').textContent='';$('lookupResult').innerHTML=d.orders.map(o=>'<div class="status"><b>주문번호 '+safe(o.orderCode)+'</b><br>'+o.items.map(i=>safe(i.name)+' '+i.quantity+'상자').join('<br>')+'<br>금액: '+won(o.totalPrice)+'<br>상태: <b>'+safe(o.status)+'</b><br>요청사항: '+safe(o.requestNote||'없음')+'</div>').join('');}catch(e){$('lookupMsg').textContent='조회에 실패했습니다. 잠시 후 다시 시도해 주세요.';}};
 $('feedback').onclick=async()=>{const suggestion=$('feedbackText').value.trim();if(!suggestion){$('feedbackMsg').textContent='건의사항을 입력해 주세요.';return;}try{await post({type:'feedback',nickname:$('feedbackNick').value.trim()||'익명',suggestion});$('feedbackMsg').textContent='건의사항이 접수되었습니다.';$('feedbackText').value='';}catch(e){$('feedbackMsg').textContent='전송에 실패했습니다.';}};
 renderProducts();renderCart();
+$('themeToggle').onclick=()=>{document.body.classList.toggle('dark');$('themeToggle').textContent=document.body.classList.contains('dark')?'☀ 라이트 모드':'☾ 다크 모드';};
+async function refreshSellerStatus(){try{const r=await fetch(SCRIPT_URL+'?t='+Date.now(),{cache:'no-store'});const d=await r.json();const online=String(d.status||'').trim()==='접속중';$('onlineText').textContent=online?'접속중':'접속종료';$('onlineDot').style.background=online?'#48bd70':'#aaa';$('onlineDot').style.boxShadow=online?'0 0 0 4px #48bd7024':'none';}catch(e){$('onlineText').textContent='상태 확인 중';$('onlineDot').style.background='#d6a84c';}}
+refreshSellerStatus();setInterval(refreshSellerStatus,30000);
 </script></body></html>
