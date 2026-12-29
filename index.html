@@ -63,28 +63,28 @@ footer{text-align:center;color:#b18b96;font-size:11px;margin-top:28px}
 <script>
 const SCRIPT_URL='https://script.google.com/macros/s/AKfycbw8iAQB0JeNLh_1t5Z86mtZamLhDzkEHpcbZGTLx_k1kvuF7N0cjgIMpAYhYBpdV8U/exec';
 const PRODUCTS=[
-{id:'cherry_log',name:'벚나무 원목',price:120000,icon:'🪵'},
-{id:'pale_log',name:'창백나무 원목',price:60000,icon:'🪵'},
-{id:'mangrove_log',name:'맹그로브 원목',price:350000,icon:'🪵'},
-{id:'apple',name:'사과',price:65000,icon:'🍎'},
-{id:'dark_oak_leaves',name:'짙은 참나무 잎',price:65000,icon:'🍃'},
-{id:'oak_leaves',name:'참나무 잎',price:65000,icon:'🌿'},
-{id:'spruce_leaves',name:'가문비나무 잎',price:65000,icon:'🌲'},
-{id:'cherry_leaves',name:'벚나무 잎',price:65000,icon:'🌸'}
+{id:'cherry_log',name:'벚나무 원목',price:120000,img:'./assets/cherry_log.svg'},
+{id:'pale_log',name:'창백나무 원목',price:60000,img:'./assets/pale_log.svg'},
+{id:'mangrove_log',name:'맹그로브 원목',price:350000,img:'./assets/mangrove_log.svg'},
+{id:'apple',name:'사과',price:65000,img:'./assets/apple.svg'},
+{id:'dark_oak_leaves',name:'짙은 참나무 잎',price:65000,img:'./assets/dark_oak_leaves.svg'},
+{id:'oak_leaves',name:'참나무 잎',price:65000,img:'./assets/oak_leaves.svg'},
+{id:'spruce_leaves',name:'가문비나무 잎',price:65000,img:'./assets/spruce_leaves.svg'},
+{id:'cherry_leaves',name:'벚나무 잎',price:65000,img:'./assets/cherry_leaves.svg'}
 ];
 const cart=new Map();
 const drafts=Object.fromEntries(PRODUCTS.map(p=>[p.id,1]));
 const $=id=>document.getElementById(id);
 const won=n=>Number(n).toLocaleString('ko-KR')+'G';
 function safe(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
-function renderProducts(){$('products').innerHTML=PRODUCTS.map(p=>'<article class="product"><div class="product-art" style="font-size:62px">'+p.icon+'</div><div class="tag">CHERRY MARKET / ITEM</div><h2>'+safe(p.name)+'</h2><div class="price">'+won(p.price)+'<small>상자당 가격</small></div><div class="qty"><button data-dec="'+p.id+'">−</button><span id="q-'+p.id+'">'+drafts[p.id]+'상자</span><button data-inc="'+p.id+'">+</button><button class="add-btn" data-add="'+p.id+'">담기</button></div></article>').join('');}
+function renderProducts(){$('products').innerHTML=PRODUCTS.map(p=>'<article class="product"><div class="product-art"><img src="'+p.img+'" alt="'+safe(p.name)+'" loading="lazy"></div><div class="tag">CHERRY MARKET / ITEM</div><h2>'+safe(p.name)+'</h2><div class="price">'+won(p.price)+'<small>상자당 가격</small></div><div class="qty"><button data-dec="'+p.id+'">−</button><span id="q-'+p.id+'">'+drafts[p.id]+'상자</span><button data-inc="'+p.id+'">+</button><button class="add-btn" data-add="'+p.id+'">담기</button></div></article>').join('');}
 function renderCart(){let sum=0;const items=[...cart.entries()];$('cart').innerHTML=items.length?items.map(([id,q])=>{const p=PRODUCTS.find(x=>x.id===id),line=p.price*q;sum+=line;return '<div class="cart-item"><span><b>'+safe(p.name)+'</b> · '+q+'상자 · '+won(line)+'</span><button class="remove" data-remove="'+id+'">삭제</button></div>';}).join(''):'<div class="notice">장바구니가 비어 있어요.</div>';$('total').textContent=won(sum);$('submit').disabled=!items.length||!$('nickname').value.trim();}
 $('products').addEventListener('click',e=>{const d=e.target.dataset;if(d.add){cart.set(d.add,Math.min(99,(cart.get(d.add)||0)+drafts[d.add]));renderCart();}if(d.inc||d.dec){const id=d.inc||d.dec;drafts[id]=d.inc?Math.min(99,drafts[id]+1):Math.max(1,drafts[id]-1);$('q-'+id).textContent=drafts[id]+'상자';}});
 $('cart').addEventListener('click',e=>{if(e.target.dataset.remove){cart.delete(e.target.dataset.remove);renderCart();}});
 $('clear').onclick=()=>{cart.clear();renderCart();};
 $('nickname').addEventListener('input',renderCart);
-async function post(payload){return fetch(SCRIPT_URL,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(payload)});}
-$('submit').onclick=async()=>{const nick=$('nickname').value.trim(),pin=$('pin').value,pin2=$('pinConfirm').value;if(!nick)return alert('마인크래프트 닉네임을 입력해 주세요.');if(!/^\d{4}$/.test(pin))return alert('조회 비밀번호는 숫자 4자리로 설정해 주세요.');if(pin!==pin2)return alert('비밀번호가 서로 달라요.');if(!cart.size)return;const items=[...cart.entries()].map(([id,quantity])=>{const p=PRODUCTS.find(x=>x.id===id);return {id,name:p.name,quantity,unitPrice:p.price,totalPrice:p.price*quantity};});const totalPrice=items.reduce((s,x)=>s+x.totalPrice,0);$('submit').disabled=true;$('submit').textContent='주문 접수 중…';try{const orderCode=String(Math.floor(1000+Math.random()*9000));await post({type:'order',orderCode,nickname:nick,pin,items,totalPrice,requestNote:$('requestNote').value.trim()});cart.clear();renderCart();$('modalText').innerHTML='<p>닉네임: <b>'+safe(nick)+'</b></p><p>주문번호: <b>'+safe(orderCode)+'</b></p><p>총 금액: <b>'+won(totalPrice)+'</b></p><p>조회 비밀번호는 다시 표시되지 않으니 기억해 주세요.</p>';$('modal').classList.add('show');$('requestNote').value='';$('pin').value='';$('pinConfirm').value='';}catch(err){alert('주문 전송에 실패했어요. '+err.message);}finally{$('submit').textContent='주문하기';renderCart();}};
+async function post(payload){const response=await fetch(SCRIPT_URL,{method:'POST',mode:'cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(payload)});return await response.json();}
+$('submit').onclick=async()=>{const nick=$('nickname').value.trim(),pin=$('pin').value,pin2=$('pinConfirm').value;if(!nick)return alert('마인크래프트 닉네임을 입력해 주세요.');if(!/^\d{4}$/.test(pin))return alert('조회 비밀번호는 숫자 4자리로 설정해 주세요.');if(pin!==pin2)return alert('비밀번호가 서로 달라요.');if(!cart.size)return;const items=[...cart.entries()].map(([id,quantity])=>{const p=PRODUCTS.find(x=>x.id===id);return {id,name:p.name,quantity,unitPrice:p.price,totalPrice:p.price*quantity};});const totalPrice=items.reduce((sum,item)=>sum+item.totalPrice,0);$('submit').disabled=true;$('submit').textContent='주문 접수 중…';try{const result=await post({type:'order',nickname:nick,pin,items,totalPrice,requestNote:$('requestNote').value.trim()});if(!result||!result.ok)throw new Error(result&&result.error||'서버에서 주문 접수를 확인하지 못했습니다.');cart.clear();renderCart();$('modalText').innerHTML='<p>닉네임: <b>'+safe(nick)+'</b></p><p>주문번호: <b>'+safe(result.orderCode)+'</b></p><p>총 금액: <b>'+won(result.totalPrice||totalPrice)+'</b></p><p>조회 비밀번호는 다시 표시되지 않으니 기억해 주세요.</p>';$('modal').classList.add('show');$('requestNote').value='';$('pin').value='';$('pinConfirm').value='';}catch(err){alert('주문 접수 확인에 실패했어요. 주문이 저장됐는지 조회 후 다시 시도해 주세요. '+err.message);}finally{$('submit').textContent='주문하기';renderCart();}};
 $('modalClose').onclick=()=>$('modal').classList.remove('show');
 $('lookup').onclick=async()=>{const nickname=$('lookupNick').value.trim(),pin=$('lookupPin').value;if(!nickname||!/^\d{4}$/.test(pin)){ $('lookupMsg').textContent='닉네임과 숫자 4자리 비밀번호를 입력해 주세요.';return;} $('lookupMsg').textContent='조회 중…';$('lookupResult').innerHTML='';try{const r=await fetch(SCRIPT_URL+'?mode=lookup&name='+encodeURIComponent(nickname)+'&pin='+encodeURIComponent(pin),{cache:'no-store'});const d=await r.json();if(!d.ok||!d.orders.length){$('lookupMsg').textContent='일치하는 진행 중 주문이 없습니다.';return;}$('lookupMsg').textContent='';$('lookupResult').innerHTML=d.orders.map(o=>'<div class="status"><b>주문번호 '+safe(o.orderCode)+'</b><br>'+o.items.map(i=>safe(i.name)+' '+i.quantity+'상자').join('<br>')+'<br>금액: '+won(o.totalPrice)+'<br>상태: <b>'+safe(o.status)+'</b><br>요청사항: '+safe(o.requestNote||'없음')+'</div>').join('');}catch(e){$('lookupMsg').textContent='조회에 실패했습니다. 잠시 후 다시 시도해 주세요.';}};
 $('feedback').onclick=async()=>{const suggestion=$('feedbackText').value.trim();if(!suggestion){$('feedbackMsg').textContent='건의사항을 입력해 주세요.';return;}try{await post({type:'feedback',nickname:$('feedbackNick').value.trim()||'익명',suggestion});$('feedbackMsg').textContent='건의사항이 접수되었습니다.';$('feedbackText').value='';}catch(e){$('feedbackMsg').textContent='전송에 실패했습니다.';}};
