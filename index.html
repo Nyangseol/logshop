@@ -21,8 +21,8 @@
 .products-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
 .product,.panel{background:#fffaf0;border:1px solid #e5d2b4;border-radius:12px;padding:15px;box-shadow:0 5px 16px #55321b0d}
 .product{display:flex;flex-direction:column;min-width:0}
-.product-art{height:145px;background:linear-gradient(145deg,#f7e9d3,#fff8e9);border:1px solid #e6d0ad;border-radius:9px;display:grid;place-items:center;margin-bottom:12px;overflow:hidden}
-.product-art img{width:125px;height:125px;object-fit:contain;image-rendering:pixelated}
+.product-art{height:145px;background:transparent;border:0;border-radius:9px;display:grid;place-items:center;margin-bottom:12px;overflow:hidden}
+.product-art img{width:125px;height:125px;object-fit:contain;image-rendering:pixelated;background:transparent}.limit-note{display:block;color:#967d83;font-size:11px;margin-top:7px}
 .tag{font:700 10px monospace;letter-spacing:.1em;color:#b17a8b}
 h2{font-size:17px;margin:5px 0 7px;color:#684654}
 .price{font-weight:900;font-size:20px;color:#a64f6d}.price small{display:block;font-size:11px;font-weight:500;color:#987b81;margin-top:3px}
@@ -77,13 +77,14 @@ const PRODUCTS=[
 {id:'cherry_leaves',name:'벚나무 잎',price:65000,img:'./assets/cherry_leaves.svg'}
 ];
 const cart=new Map();
+const maxFor=p=>p.id.endsWith('_leaves')?5:10;
 const drafts=Object.fromEntries(PRODUCTS.map(p=>[p.id,1]));
 const $=id=>document.getElementById(id);
 const won=n=>Number(n).toLocaleString('ko-KR')+'G';
 function safe(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
 function renderProducts(){$('products').innerHTML=PRODUCTS.map(p=>'<article class="product"><div class="product-art"><img src="'+p.img+'" alt="'+safe(p.name)+'" loading="lazy"></div><div class="tag">CHERRY MARKET / ITEM</div><h2>'+safe(p.name)+'</h2><div class="price">'+won(p.price)+'<small>상자당 가격</small></div><div class="qty"><button data-dec="'+p.id+'">−</button><span id="q-'+p.id+'">'+drafts[p.id]+'상자</span><button data-inc="'+p.id+'">+</button><button class="add-btn" data-add="'+p.id+'">담기</button></div></article>').join('');}
 function renderCart(){let sum=0;const items=[...cart.entries()];$('cart').innerHTML=items.length?items.map(([id,q])=>{const p=PRODUCTS.find(x=>x.id===id),line=p.price*q;sum+=line;return '<div class="cart-item"><span><b>'+safe(p.name)+'</b> · '+q+'상자 · '+won(line)+'</span><button class="remove" data-remove="'+id+'">삭제</button></div>';}).join(''):'<div class="notice">장바구니가 비어 있어요.</div>';$('total').textContent=won(sum);$('submit').disabled=!items.length||!$('nickname').value.trim();}
-$('products').addEventListener('click',e=>{const d=e.target.dataset;if(d.add){cart.set(d.add,Math.min(99,(cart.get(d.add)||0)+drafts[d.add]));renderCart();}if(d.inc||d.dec){const id=d.inc||d.dec;drafts[id]=d.inc?Math.min(99,drafts[id]+1):Math.max(1,drafts[id]-1);$('q-'+id).textContent=drafts[id]+'상자';}});
+$('products').addEventListener('click',e=>{const d=e.target.dataset;if(d.add){const p=PRODUCTS.find(x=>x.id===d.add),max=maxFor(p),next=(cart.get(d.add)||0)+drafts[d.add];if(next>max){alert('이 상품은 최대 '+max+'상자까지 주문할 수 있어요.');return;}cart.set(d.add,next);renderCart();}if(d.inc||d.dec){const id=d.inc||d.dec,p=PRODUCTS.find(x=>x.id===id);drafts[id]=d.inc?Math.min(maxFor(p),drafts[id]+1):Math.max(1,drafts[id]-1);$('q-'+id).textContent=drafts[id]+'상자';const card=$('q-'+id).parentElement;card.querySelector('[data-dec]').disabled=drafts[id]<=1;card.querySelector('[data-inc]').disabled=drafts[id]>=maxFor(p);}});
 $('cart').addEventListener('click',e=>{if(e.target.dataset.remove){cart.delete(e.target.dataset.remove);renderCart();}});
 $('clear').onclick=()=>{cart.clear();renderCart();};
 $('nickname').addEventListener('input',renderCart);
